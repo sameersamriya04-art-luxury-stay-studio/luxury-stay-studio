@@ -1,20 +1,22 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { ArrowUpRight, Download, Play } from "lucide-react";
 import { gsap } from "../lib/smooth";
-import { prefersReducedMotion, isLowPower } from "../lib/env";
+import { prefersReducedMotion } from "../lib/env";
 import { PROJECTS, PDF } from "../data/content";
 import Img from "./Img";
 import Magnetic from "./Magnetic";
 import VideoModal from "./VideoModal";
 import { onAnchorClick } from "./Header";
 
-// Silent looping preview that plays inside the card while it's on screen.
+// Silent looping preview that plays inside the card while it's on screen
+// (skipped only for "reduce motion" or data-saver visitors).
 // (The full film with sound opens in the player when the card is clicked.)
 function usePreview(ref, src) {
   const [playing, setPlaying] = useState(false);
   useEffect(() => {
     const v = ref.current;
-    if (!v || !src || prefersReducedMotion() || isLowPower() || !("IntersectionObserver" in window)) return;
+    const saveData = navigator.connection && navigator.connection.saveData;
+    if (!v || !src || prefersReducedMotion() || saveData || !("IntersectionObserver" in window)) return;
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
@@ -37,12 +39,12 @@ function ProjectCard({ p, onPlay }) {
   const preview = useRef(null);
   const previewPlaying = usePreview(preview, p.preview);
   return (
-    <article className="work-card group relative flex w-full shrink-0 flex-col lg:w-[56vw] lg:max-w-[1000px]">
+    <article className="work-card group relative flex w-full shrink-0 flex-col lg:w-[max(420px,min(56vw,calc((100svh_-_340px)*1.7778)))] lg:max-w-[1000px]">
       <button
         type="button"
         onClick={() => onPlay(p)}
         data-cursor="Play"
-        className="relative block aspect-[16/10] w-full overflow-hidden bg-charcoal lg:aspect-[16/9]"
+        className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden bg-charcoal lg:aspect-[16/9]"
         aria-label={`Play ${p.title} — ${p.runtime} film`}
       >
         <div className="work-img absolute inset-0 scale-[1.12] transition-transform duration-[1600ms] ease-luxe group-hover:scale-[1.18]">
@@ -65,16 +67,16 @@ function ProjectCard({ p, onPlay }) {
           <Play size={22} fill="currentColor" className="ml-1" aria-hidden="true" />
         </span>
       </button>
-      <div className="mt-6 grid gap-4 lg:grid-cols-[auto_1fr] lg:gap-8">
-        <span className="font-serif text-[64px] font-light italic leading-[0.8] text-gold lg:text-[88px]" aria-hidden="true">{p.num}</span>
+      <div className="mt-6 grid gap-4 lg:grid-cols-[auto_1fr] lg:gap-8 lg:[@media(max-height:780px)]:mt-4">
+        <span className="font-serif text-[64px] font-light italic leading-[0.8] text-gold lg:text-[88px] lg:[@media(max-height:780px)]:text-[60px]" aria-hidden="true">{p.num}</span>
         <div>
-          <h3 className="font-serif text-[clamp(32px,3.6vw,52px)] font-light uppercase leading-none tracking-[0.04em]">{p.title}</h3>
+          <h3 className="font-serif text-[clamp(32px,3.6vw,52px)] font-light uppercase leading-none tracking-[0.04em] lg:[@media(max-height:780px)]:text-[clamp(26px,2.6vw,38px)]">{p.title}</h3>
           <dl className="mt-4 grid gap-x-8 gap-y-2 text-[11px] uppercase tracking-wide2 sm:grid-cols-3">
             <div><dt className="text-gold">Category</dt><dd className="mt-1 text-ivory/70">{p.category}</dd></div>
             <div><dt className="text-gold">Location</dt><dd className="mt-1 text-ivory/70">{p.location}</dd></div>
             <div><dt className="text-gold">Production</dt><dd className="mt-1 text-ivory/70">{p.production}</dd></div>
           </dl>
-          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ivory/60">{p.description}</p>
+          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ivory/60 lg:[@media(max-height:780px)]:hidden">{p.description}</p>
         </div>
       </div>
     </article>
@@ -130,7 +132,7 @@ export default function Work() {
 
   return (
     <section ref={root} id="work" className="relative overflow-hidden bg-charcoal lg:h-[100svh]" aria-labelledby="work-title">
-      <div ref={track} className="work-track flex flex-col gap-20 px-5 py-[14vh] sm:px-8 lg:h-full lg:flex-row lg:items-center lg:gap-[6vw] lg:px-[8vw] lg:py-0" style={{ perspective: "1600px" }}>
+      <div ref={track} className="work-track flex flex-col gap-20 px-5 py-[14vh] sm:px-8 lg:h-full lg:flex-row lg:items-center lg:gap-[6vw] lg:px-[8vw] lg:pb-4 lg:pt-[84px]" style={{ perspective: "1600px" }}>
         {/* Intro panel */}
         <div className="flex shrink-0 flex-col justify-center lg:w-[30vw] lg:max-w-[460px]">
           <p className="eyebrow mb-6 flex items-center gap-4"><span className="h-px w-10 bg-gold" aria-hidden="true" />Selected Work</p>
