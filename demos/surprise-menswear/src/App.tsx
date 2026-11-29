@@ -5,6 +5,7 @@ import CartDrawer from "./components/CartDrawer";
 import Chapters from "./components/Chapters";
 import Collections from "./components/Collections";
 import Cursor from "./components/Cursor";
+import ErrorBoundary from "./components/ErrorBoundary";
 import Floating from "./components/Floating";
 import Footer from "./components/Footer";
 import Hero from "./components/Hero";
@@ -25,6 +26,12 @@ export default function App() {
   const [ready, setReady] = useState(false);
   useSmoothScroll();
   const onLoaded = useCallback(() => setReady(true), []);
+
+  // Safety net: never leave the page waiting on the intro
+  useEffect(() => {
+    const t = window.setTimeout(() => setReady(true), 5000);
+    return () => window.clearTimeout(t);
+  }, []);
 
   // Re-measure pinned sections once fonts/images settle
   useEffect(() => {
@@ -48,20 +55,44 @@ export default function App() {
       <Nav />
       <MobileMenu />
       <main>
-        <Hero ready={ready} />
-        <Marquee />
-        <Collections />
-        <Chapters />
-        <Products />
-        <Lookbook />
-        <BrandStory />
-        <StoreVisit />
+        <ErrorBoundary name="Hero" fallback={null}>
+          <Hero ready={ready} />
+        </ErrorBoundary>
+        <ErrorBoundary name="Marquee" fallback={null}>
+          <Marquee />
+        </ErrorBoundary>
+        <ErrorBoundary name="Collections" fallback={null}>
+          <Collections />
+        </ErrorBoundary>
+        <ErrorBoundary name="Chapters" fallback={null}>
+          <Chapters />
+        </ErrorBoundary>
+        <ErrorBoundary name="Products" fallback={null}>
+          <Products />
+        </ErrorBoundary>
+        <ErrorBoundary name="Lookbook" fallback={null}>
+          <Lookbook />
+        </ErrorBoundary>
+        <ErrorBoundary name="BrandStory" fallback={null}>
+          <BrandStory />
+        </ErrorBoundary>
+        <ErrorBoundary name="StoreVisit" fallback={null}>
+          <StoreVisit />
+        </ErrorBoundary>
       </main>
       <Footer />
-      <CartDrawer />
-      <WishlistDrawer />
-      <SearchOverlay />
-      <QuickView />
+      <ErrorBoundary name="CartDrawer" fallback={null}>
+        <CartDrawer />
+      </ErrorBoundary>
+      <ErrorBoundary name="WishlistDrawer" fallback={null}>
+        <WishlistDrawer />
+      </ErrorBoundary>
+      <ErrorBoundary name="SearchOverlay" fallback={null}>
+        <SearchOverlay />
+      </ErrorBoundary>
+      <ErrorBoundary name="QuickView" fallback={null}>
+        <QuickView />
+      </ErrorBoundary>
       <Floating ready={ready} />
     </ShopProvider>
   );

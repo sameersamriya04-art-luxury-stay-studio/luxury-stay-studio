@@ -5,7 +5,7 @@ Sri Ganganagar, Rajasthan 335001). It was made to show the owner how the store c
 **It is not an official site, and the owner has not commissioned or approved it.**
 
 Live build: `/surprise/` on this repository's GitHub Pages site
-(https://sameersamriya04-art.github.io/luxury-stay-studio/surprise/). The page is set to `noindex`.
+(https://sameersamriya04-art-luxury-stay-studio.github.io/luxury-stay-studio/surprise/). The page is set to `noindex`.
 
 ## Stack
 React 18 · TypeScript · Vite · Tailwind CSS · Framer Motion · GSAP + ScrollTrigger · Lenis ·
