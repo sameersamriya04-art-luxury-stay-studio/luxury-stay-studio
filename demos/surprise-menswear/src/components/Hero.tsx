@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { prefersReducedMotion } from "../lib/scroll";
 import HangerFallback from "../three/HangerFallback";
 import type { PointerRef } from "../three/HangerScene";
+import ErrorBoundary from "./ErrorBoundary";
 import Img from "./Img";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -79,6 +80,18 @@ export default function Hero({ ready }: { ready: boolean }) {
 
   const show = ready ? "show" : "hide";
 
+  // Flat SVG hanger: used on phones, with reduced motion, or if WebGL fails at runtime
+  const flatHanger = (
+    <motion.div
+      className="absolute right-[3%] top-[9%] w-[30vw] max-w-[260px] md:right-[34%] md:top-[16%] md:w-[24vw]"
+      initial={{ opacity: 0, y: 30 }}
+      animate={ready ? { opacity: 0.9, y: 0 } : undefined}
+      transition={{ delay: 0.9, duration: 1.4, ease: EASE }}
+    >
+      <HangerFallback className="floaty w-full drop-shadow-[0_20px_40px_rgba(198,164,106,0.25)]" />
+    </motion.div>
+  );
+
   return (
     <section ref={root} id="top" aria-label="Introduction" className="grain relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink">
       {/* Ambient animated lighting */}
@@ -119,16 +132,11 @@ export default function Hero({ ready }: { ready: boolean }) {
       {/* 3D floating object */}
       <div className="pointer-events-none absolute inset-0 z-10">
         {use3D ? (
-          <Suspense fallback={null}>{ready && <HangerScene pointer={pointer} active={inView} />}</Suspense>
+          <ErrorBoundary name="3D hanger" fallback={flatHanger}>
+            <Suspense fallback={null}>{ready && <HangerScene pointer={pointer} active={inView} />}</Suspense>
+          </ErrorBoundary>
         ) : (
-          <motion.div
-            className="absolute right-[3%] top-[9%] w-[30vw] max-w-[260px] md:right-[34%] md:top-[16%] md:w-[24vw]"
-            initial={{ opacity: 0, y: 30 }}
-            animate={ready ? { opacity: 0.9, y: 0 } : undefined}
-            transition={{ delay: 0.9, duration: 1.4, ease: EASE }}
-          >
-            <HangerFallback className="floaty w-full drop-shadow-[0_20px_40px_rgba(198,164,106,0.25)]" />
-          </motion.div>
+          flatHanger
         )}
       </div>
 
