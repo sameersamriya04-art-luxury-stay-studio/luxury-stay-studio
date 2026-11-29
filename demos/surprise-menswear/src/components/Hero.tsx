@@ -111,7 +111,7 @@ export default function Hero({ ready }: { ready: boolean }) {
           </div>
         </motion.div>
         {/* Fade the photo into the page */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/10 md:bg-gradient-to-r md:from-ink md:via-ink/30 md:to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/10 md:bg-gradient-to-r md:from-ink md:via-ink/30 md:to-transparent max-md:via-ink/70" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" />
         <div data-hero-shade className="pointer-events-none absolute inset-0 bg-ink opacity-0" />
       </div>
@@ -122,7 +122,7 @@ export default function Hero({ ready }: { ready: boolean }) {
           <Suspense fallback={null}>{ready && <HangerScene pointer={pointer} active={inView} />}</Suspense>
         ) : (
           <motion.div
-            className="absolute right-[6%] top-[15%] w-[42vw] max-w-[260px] md:right-[30%] md:top-[18%]"
+            className="absolute right-[3%] top-[9%] w-[30vw] max-w-[260px] md:right-[34%] md:top-[16%] md:w-[24vw]"
             initial={{ opacity: 0, y: 30 }}
             animate={ready ? { opacity: 0.9, y: 0 } : undefined}
             transition={{ delay: 0.9, duration: 1.4, ease: EASE }}
@@ -169,7 +169,7 @@ export default function Hero({ ready }: { ready: boolean }) {
         </motion.p>
 
         <motion.div
-          className="mt-8 flex flex-col gap-3 xs:flex-row md:mt-10"
+          className="mt-8 flex flex-col gap-3 sm:flex-row md:mt-10"
           initial={{ opacity: 0, y: 20 }}
           animate={ready ? { opacity: 1, y: 0 } : undefined}
           transition={{ delay: 1, duration: 1, ease: EASE }}
@@ -201,7 +201,7 @@ export default function Hero({ ready }: { ready: boolean }) {
           <ArrowDown className="h-3.5 w-3.5 transition-transform group-hover:translate-y-0.5" />
         </a>
         <span className="demo-tag hidden md:inline-flex">Concept website demo</span>
-        <span className="label hidden text-ivory/40 lg:block">H Block · Main Road</span>
+        <span className="w-24" aria-hidden="true" />
       </motion.div>
     </section>
   );

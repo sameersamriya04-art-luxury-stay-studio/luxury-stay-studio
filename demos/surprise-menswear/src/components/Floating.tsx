@@ -105,11 +105,11 @@ export default function Floating({ ready }: { ready: boolean }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 30 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed bottom-4 left-4 z-[61] max-w-[min(360px,calc(100vw-6.5rem))] border border-gold/30 bg-coal/95 p-4 pr-10 text-xs leading-relaxed text-ivory/85 shadow-2xl backdrop-blur sm:bottom-6 sm:left-6"
+            className="fixed bottom-4 left-4 z-[61] max-w-[min(360px,calc(100vw-6.5rem))] border border-gold/30 bg-coal/95 p-3 pr-9 text-[0.7rem] sm:p-4 sm:pr-10 sm:text-xs leading-relaxed text-ivory/85 shadow-2xl backdrop-blur sm:bottom-6 sm:left-6"
             aria-label="Demo notice"
           >
             <p className="label mb-1.5 text-[0.6rem] text-gold">Concept website demo</p>
-            Prepared to show how Surprise The Mens Wear could look online. Products, prices and contact details are placeholders until confirmed by the store.
+            <span className="hidden sm:inline">Prepared to show how Surprise The Mens Wear could look online. </span>Products, prices and contact details are placeholders until confirmed by the store.
             <button onClick={dismiss} className="absolute right-1 top-1 flex h-9 w-9 items-center justify-center text-mute hover:text-ivory" aria-label="Dismiss demo notice">
               <X className="h-4 w-4" />
             </button>

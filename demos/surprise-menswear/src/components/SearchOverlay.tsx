@@ -73,7 +73,7 @@ export default function SearchOverlay() {
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
                   placeholder="Shirts, tees, blazer, belt…"
-                  className="display-tight w-full bg-transparent text-2xl text-ivory placeholder:text-ivory/25 focus:outline-none md:text-5xl"
+                  className="display-tight w-full bg-transparent [&::-webkit-search-cancel-button]:hidden text-2xl text-ivory placeholder:text-ivory/25 focus:outline-none md:text-5xl"
                   autoComplete="off"
                   enterKeyHint="search"
                 />

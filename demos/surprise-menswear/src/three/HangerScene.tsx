@@ -63,16 +63,16 @@ function Hanger({ pointer }: { pointer: React.MutableRefObject<PointerRef> }) {
   const { body, hook } = useHangerGeometry();
 
   const gold = useMemo(
-    () => new THREE.MeshPhysicalMaterial({ color: "#C6A46A", metalness: 1, roughness: 0.2, clearcoat: 0.6, clearcoatRoughness: 0.15, envMapIntensity: 1.25 }),
+    () => new THREE.MeshPhysicalMaterial({ color: "#C6A46A", metalness: 1, roughness: 0.24, clearcoat: 0.6, clearcoatRoughness: 0.15, envMapIntensity: 2.4, emissive: "#3a2a10", emissiveIntensity: 0.25 }),
     [],
   );
-  const obsidian = useMemo(() => new THREE.MeshPhysicalMaterial({ color: "#141414", metalness: 0.9, roughness: 0.12, clearcoat: 1, envMapIntensity: 1.4 }), []);
+  const obsidian = useMemo(() => new THREE.MeshPhysicalMaterial({ color: "#2a2a2a", metalness: 1, roughness: 0.08, clearcoat: 1, envMapIntensity: 2.2 }), []);
   const thin = useMemo(() => new THREE.MeshStandardMaterial({ color: "#C6A46A", metalness: 1, roughness: 0.35, transparent: true, opacity: 0.55 }), []);
 
   const wide = viewport.width > 7;
-  const baseX = wide ? viewport.width * 0.03 : 0.2;
-  const baseY = wide ? 0.42 : 0.9;
-  const scale = wide ? 0.78 : 0.6;
+  const baseX = wide ? viewport.width * 0.1 : viewport.width * 0.2;
+  const baseY = wide ? -0.05 : viewport.height * 0.22;
+  const scale = wide ? 0.86 : 0.5;
 
   useFrame((state, delta) => {
     const t = state.clock.elapsedTime;
@@ -103,8 +103,9 @@ function Hanger({ pointer }: { pointer: React.MutableRefObject<PointerRef> }) {
   return (
     <>
       <ambientLight intensity={0.15} />
-      <spotLight position={[3, 5, 4]} angle={0.5} penumbra={0.9} intensity={60} color="#ffe2b3" />
-      <pointLight ref={light} intensity={18} distance={12} color="#fff3dc" />
+      <spotLight position={[3, 5, 4]} angle={0.6} penumbra={0.9} intensity={180} color="#ffe2b3" />
+      <directionalLight position={[-4, 2, -3]} intensity={2.2} color="#C6A46A" />
+      <pointLight ref={light} intensity={45} distance={14} color="#fff3dc" />
       <group ref={group} position={[baseX, baseY, 0]} scale={scale}>
         <group ref={spin}>
           <mesh geometry={body} material={gold} />
@@ -114,7 +115,7 @@ function Hanger({ pointer }: { pointer: React.MutableRefObject<PointerRef> }) {
           <torusGeometry args={[2.15, 0.006, 8, 180]} />
         </mesh>
         <mesh ref={orb1} material={obsidian}>
-          <sphereGeometry args={[0.16, 40, 40]} />
+          <sphereGeometry args={[0.12, 40, 40]} />
         </mesh>
         <mesh ref={orb2} material={gold}>
           <sphereGeometry args={[0.07, 32, 32]} />
@@ -135,7 +136,7 @@ export default function HangerScene({ pointer, active }: { pointer: React.Mutabl
       camera={{ position: [0, 0, 6.2], fov: 35 }}
       onCreated={({ gl }) => {
         gl.toneMapping = THREE.ACESFilmicToneMapping;
-        gl.toneMappingExposure = 1.05;
+        gl.toneMappingExposure = 1.25;
         setReady(true);
       }}
       style={{ opacity: ready ? 1 : 0, transition: "opacity 1.6s cubic-bezier(.22,1,.36,1)" }}

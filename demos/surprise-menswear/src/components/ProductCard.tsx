@@ -95,11 +95,11 @@ export default function ProductCard({ p, index }: { p: Product; index: number })
         </fieldset>
 
         <div className="mt-4 grid grid-cols-[1fr_auto] gap-2">
-          <button onClick={add} className="btn-gold !min-h-[44px] !px-3 !py-3 !text-[0.6rem]">
-            <ShoppingBag className="h-4 w-4" />
+          <button onClick={add} className="btn-gold !min-h-[44px] !gap-2 !px-2 !py-3 !text-[0.58rem] !tracking-[0.14em] sm:!px-3 sm:!tracking-[0.2em]">
+            <ShoppingBag className="hidden h-4 w-4 shrink-0 sm:block" />
             <span>Add to Bag</span>
           </button>
-          <button onClick={() => openQuickView(p.id)} className="btn-ghost !min-h-[44px] !px-3 !py-3 !text-[0.6rem]" aria-label={`Quick view ${p.name}`}>
+          <button onClick={() => openQuickView(p.id)} className="btn-ghost !min-h-[44px] !w-11 !px-0 !py-3 !text-[0.6rem] xl:!w-auto xl:!px-3" aria-label={`Quick view ${p.name}`}>
             <Eye className="h-4 w-4" />
             <span className="hidden xl:inline">Quick View</span>
           </button>

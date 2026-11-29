@@ -16,11 +16,18 @@ export default function Cursor() {
     const r = ring.current;
     const d = dot.current;
     r.style.display = d.style.display = "block";
+    gsap.set([r, d], { opacity: 0 });
+    let shown = false;
     const rx = gsap.quickTo(r, "x", { duration: 0.45, ease: "power3" });
     const ry = gsap.quickTo(r, "y", { duration: 0.45, ease: "power3" });
     const dx = gsap.quickTo(d, "x", { duration: 0.08 });
     const dy = gsap.quickTo(d, "y", { duration: 0.08 });
     const move = (e: PointerEvent) => {
+      if (!shown) {
+        shown = true;
+        gsap.set([r, d], { x: e.clientX, y: e.clientY });
+        gsap.to([r, d], { opacity: 1, duration: 0.3 });
+      }
       rx(e.clientX);
       ry(e.clientY);
       dx(e.clientX);

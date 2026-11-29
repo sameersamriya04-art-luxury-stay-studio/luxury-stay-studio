@@ -70,8 +70,12 @@ export default function Footer() {
                       <Icon /> {name}
                     </a>
                   ) : (
-                    <span className="flex items-center gap-3 text-sm text-mute/70" title="Link to be added once the store shares it">
-                      <Icon /> {name} <span className="text-[0.65rem]">— link to be added</span>
+                    <span className="flex items-start gap-3 text-sm text-mute/70">
+                      <Icon className="mt-0.5 h-4 w-4" />
+                      <span>
+                        {name}
+                        <span className="block text-[0.65rem]">Link to be added by the store</span>
+                      </span>
                     </span>
                   )}
                 </li>
