@@ -5,6 +5,7 @@ import Header from "./components/Header";
 import Cursor from "./components/Cursor";
 import ScrollProgress from "./components/ScrollProgress";
 import Hero from "./components/Hero";
+import Walkthrough from "./components/Walkthrough";
 import Statement from "./components/Statement";
 import Work from "./components/Work";
 import Services from "./components/Services";
@@ -39,6 +40,7 @@ export default function App() {
       <Header />
       <main id="main">
         <Hero ready={ready} />
+        <Walkthrough />
         <Statement />
         <Work />
         <Services />
