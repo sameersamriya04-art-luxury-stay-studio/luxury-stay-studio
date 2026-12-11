@@ -1,16 +1,19 @@
-import { useEffect, useRef, useState, useCallback } from "react";
-import { ArrowUpRight, Download, Play } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, Download, Play, Sparkles } from "lucide-react";
 import { gsap } from "../lib/smooth";
 import { prefersReducedMotion } from "../lib/env";
-import { PROJECTS, PDF } from "../data/content";
+import { DIVISIONS, PDF, PROJECTS, SERVICE_OPTIONS, WORK } from "../data/content";
 import Img from "./Img";
 import Magnetic from "./Magnetic";
 import VideoModal from "./VideoModal";
 import { onAnchorClick } from "./Header";
+import { requestQuote } from "./Services";
+
+const FILTERS = ["All", ...DIVISIONS.map((d) => d.short)];
 
 // Silent looping preview that plays inside the card while it's on screen
 // (skipped only for "reduce motion" or data-saver visitors).
-// (The full film with sound opens in the player when the card is clicked.)
 function usePreview(ref, src) {
   const [playing, setPlaying] = useState(false);
   useEffect(() => {
@@ -25,7 +28,7 @@ function usePreview(ref, src) {
           if (pr && pr.catch) pr.catch(() => {}); // autoplay refused: the still image stays
         } else if (!v.paused) v.pause();
       },
-      { rootMargin: "0px 200px 0px 200px", threshold: 0.15 }
+      { threshold: 0.15 }
     );
     io.observe(v.parentElement);
     const on = () => setPlaying(true);
@@ -35,136 +38,152 @@ function usePreview(ref, src) {
   return playing;
 }
 
-function ProjectCard({ p, onPlay }) {
-  const preview = useRef(null);
-  const previewPlaying = usePreview(preview, p.preview);
+function WorkCard({ w, onPlay }) {
+  const vid = useRef(null);
+  const previewPlaying = usePreview(vid, w.preview);
+  const isFilm = w.kind === "film";
+  const p = isFilm ? PROJECTS[w.project] : null;
+
+  const media = (
+    <>
+      <Img name={w.image} alt={w.alt} sizes="(min-width: 1024px) 45vw, 100vw" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1600ms] ease-luxe group-hover:scale-105" />
+      {w.preview && (
+        <video ref={vid} className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${previewPlaying ? "opacity-100" : "opacity-0"}`} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />
+      )}
+      <span className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" aria-hidden="true" />
+      <span className="chip absolute left-4 top-4">{w.category}</span>
+      {isFilm && (
+        <>
+          <span className="absolute bottom-4 right-4 bg-ink/70 px-2.5 py-1 text-[11px] tracking-[0.14em]">{previewPlaying ? "Preview · " : ""}Full film {p.runtime}</span>
+          <span className="absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-ivory/70 text-ivory backdrop-blur-sm transition-all duration-500 group-hover:scale-110 group-hover:border-gold group-hover:bg-gold group-hover:text-ink">
+            <Play size={20} fill="currentColor" className="ml-1" aria-hidden="true" />
+          </span>
+        </>
+      )}
+    </>
+  );
+
   return (
-    <article className="work-card group relative flex w-full shrink-0 flex-col lg:w-[max(420px,min(56vw,calc((100svh_-_340px)*1.7778)))] lg:max-w-[1000px]">
-      <button
-        type="button"
-        onClick={() => onPlay(p)}
-        data-cursor="Play"
-        className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden bg-charcoal lg:aspect-[16/9]"
-        aria-label={`Play ${p.title} — ${p.runtime} film`}
-      >
-        <div className="work-img absolute inset-0 scale-[1.12] transition-transform duration-[1600ms] ease-luxe group-hover:scale-[1.18]">
-          <Img name={p.image} alt={p.alt} sizes="(min-width: 1024px) 56vw, 100vw" className="absolute inset-0 h-full w-full object-cover" />
-          <video
-            ref={preview}
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-luxe ${previewPlaying ? "opacity-100" : "opacity-0"}`}
-            muted
-            loop
-            playsInline
-            preload="none"
-            aria-hidden="true"
-            tabIndex={-1}
-          />
-        </div>
-        <span className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" aria-hidden="true" />
-        <span className="chip absolute left-4 top-4">AI-assisted concept</span>
-        <span className="absolute bottom-4 right-4 bg-ink/70 px-2.5 py-1 text-[11px] tracking-[0.14em]">{previewPlaying ? "Preview · " : ""}Full film {p.runtime}</span>
-        <span className="absolute left-1/2 top-1/2 grid h-20 w-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-ivory/70 text-ivory backdrop-blur-sm transition-all duration-500 ease-luxe group-hover:scale-110 group-hover:border-gold group-hover:bg-gold group-hover:text-ink lg:[@media(hover:hover)]:opacity-0 lg:group-hover:opacity-100">
-          <Play size={22} fill="currentColor" className="ml-1" aria-hidden="true" />
-        </span>
-      </button>
-      <div className="mt-6 grid gap-4 lg:grid-cols-[auto_1fr] lg:gap-8 lg:[@media(max-height:780px)]:mt-4">
-        <span className="font-serif text-[64px] font-light italic leading-[0.8] text-gold lg:text-[88px] lg:[@media(max-height:780px)]:text-[60px]" aria-hidden="true">{p.num}</span>
-        <div>
-          <h3 className="font-serif text-[clamp(32px,3.6vw,52px)] font-light uppercase leading-none tracking-[0.04em] lg:[@media(max-height:780px)]:text-[clamp(26px,2.6vw,38px)]">{p.title}</h3>
-          <dl className="mt-4 grid gap-x-8 gap-y-2 text-[11px] uppercase tracking-wide2 sm:grid-cols-3">
-            <div><dt className="text-gold">Category</dt><dd className="mt-1 text-ivory/70">{p.category}</dd></div>
-            <div><dt className="text-gold">Location</dt><dd className="mt-1 text-ivory/70">{p.location}</dd></div>
-            <div><dt className="text-gold">Production</dt><dd className="mt-1 text-ivory/70">{p.production}</dd></div>
-          </dl>
-          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ivory/60 lg:[@media(max-height:780px)]:hidden">{p.description}</p>
-        </div>
+    <motion.article
+      layout
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.97 }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      className="group flex flex-col"
+    >
+      {isFilm ? (
+        <button type="button" onClick={() => onPlay(p)} data-cursor="Play" className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden bg-charcoal" aria-label={`Play ${w.title} — ${p.runtime} film`}>
+          {media}
+        </button>
+      ) : (
+        <a href={w.href} onClick={(e) => onAnchorClick(e, w.href)} data-cursor="View" className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden bg-charcoal" aria-label={`${w.title} — back to the top of this site`}>
+          {media}
+        </a>
+      )}
+      <div className="mt-5">
+        <h3 className="font-serif text-[clamp(26px,2.4vw,36px)] font-light leading-tight">{w.title}</h3>
+        <p className="mt-1 text-[11px] uppercase tracking-wide2 text-gold">{w.type}</p>
+        <p className="mt-2 text-[11px] uppercase tracking-wide2 text-ivory/45">{w.label}</p>
       </div>
-    </article>
+    </motion.article>
+  );
+}
+
+function AdsComingSoon() {
+  return (
+    <motion.article
+      layout
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.6 }}
+      className="flex aspect-[16/10] flex-col justify-center border border-dashed border-gold/40 bg-ink p-8"
+    >
+      <Sparkles className="text-gold" size={22} aria-hidden="true" />
+      <h3 className="mt-4 font-serif text-[clamp(24px,2.2vw,32px)] font-light leading-tight">AI advertisement showcase in production</h3>
+      <p className="mt-3 max-w-md text-[14px] leading-relaxed text-ivory/60">
+        Our first AI advertisement pieces are being prepared for this portfolio. Ask us for current samples, or for a concept built
+        around your own product or brand.
+      </p>
+      <a href="#contact" onClick={(e) => requestQuote(e, SERVICE_OPTIONS[0])} className="mt-5 inline-flex min-h-[44px] items-center gap-2 self-start text-[11px] font-medium uppercase tracking-wide2 text-gold">
+        Request an AI Ad Concept <ArrowUpRight size={14} aria-hidden="true" />
+      </a>
+    </motion.article>
   );
 }
 
 export default function Work() {
   const root = useRef(null);
-  const track = useRef(null);
+  const [filter, setFilter] = useState("All");
   const [playing, setPlaying] = useState(null);
   const close = useCallback(() => setPlaying(null), []);
+  const items = WORK.filter((w) => filter === "All" || w.category === filter);
+  const showAds = filter === "AI Advertisements";
 
   useEffect(() => {
-    const mm = gsap.matchMedia();
+    if (prefersReducedMotion()) return;
     const ctx = gsap.context(() => {
-      // Desktop: pinned horizontal gallery
-      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
-        const el = track.current;
-        const distance = () => el.scrollWidth - window.innerWidth;
-        const tween = gsap.to(el, {
-          x: () => -distance(), ease: "none",
-          scrollTrigger: {
-            trigger: root.current, start: "top top", end: () => "+=" + distance(),
-            pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
-          },
-        });
-        // Each image drifts inside its frame and tilts slightly in perspective
-        gsap.utils.toArray(".work-card").forEach((card) => {
-          const pic = card.querySelector(".work-img");
-          if (pic) gsap.fromTo(pic, { xPercent: 6 }, {
-            xPercent: -6, ease: "none",
-            scrollTrigger: { trigger: card, containerAnimation: tween, start: "left right", end: "right left", scrub: true },
-          });
-          gsap.fromTo(card, { rotationY: -8, opacity: 0.55 }, {
-            rotationY: 0, opacity: 1, ease: "none",
-            scrollTrigger: { trigger: card, containerAnimation: tween, start: "left right", end: "left 45%", scrub: true },
-          });
-        });
-      });
-      // Mobile / tablet: vertical cards with clip reveals
-      mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
-        gsap.utils.toArray(".work-card button").forEach((media) => {
-          const card = media.closest(".work-card");
-          gsap.fromTo(media, { clipPath: "inset(12% 8% 12% 8%)" }, {
-            clipPath: "inset(0% 0% 0% 0%)", ease: "none",
-            scrollTrigger: { trigger: card, start: "top 92%", end: "top 45%", scrub: true },
-          });
-        });
+      gsap.fromTo(".wk-head > *", { autoAlpha: 0, y: 40 }, {
+        autoAlpha: 1, y: 0, stagger: 0.1, duration: 1.2, ease: "expo.out",
+        scrollTrigger: { trigger: ".wk-head", start: "top 85%" },
       });
     }, root);
-    return () => { ctx.revert(); mm.revert(); };
+    return () => ctx.revert();
   }, []);
 
   return (
-    <section ref={root} id="work" className="relative overflow-hidden bg-charcoal lg:h-[100svh]" aria-labelledby="work-title">
-      <div ref={track} className="work-track flex flex-col gap-20 px-5 py-[14vh] sm:px-8 lg:h-full lg:flex-row lg:items-center lg:gap-[6vw] lg:px-[8vw] lg:pb-4 lg:pt-[84px]" style={{ perspective: "1600px" }}>
-        {/* Intro panel */}
-        <div className="flex shrink-0 flex-col justify-center lg:w-[30vw] lg:max-w-[460px]">
-          <p className="eyebrow mb-6 flex items-center gap-4"><span className="h-px w-10 bg-gold" aria-hidden="true" />Selected Work</p>
-          <h2 id="work-title" className="display text-[clamp(48px,6vw,96px)]">Concept<br /><em className="text-gold">Films</em></h2>
-          <p className="mt-6 text-[16px] leading-relaxed text-ivory/65">
-            Two AI-assisted concept films created by Luxury Stay Studio to demonstrate our cinematic style.
-            They are not commissioned client work — future client commissions will be clearly labelled as such.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-            <Magnetic>
-              <a href={PDF.href} download className="btn btn-ghost w-full border-gold text-gold hover:bg-gold hover:text-ink">
-                <Download size={15} aria-hidden="true" /> Portfolio PDF
-                <span className="text-[9px] opacity-70">{PDF.label}</span>
+    <section ref={root} id="work" className="relative bg-charcoal py-[16vh]" aria-labelledby="work-title">
+      <div className="container-lux">
+        <div className="wk-head grid gap-8 lg:grid-cols-2 lg:items-end">
+          <div>
+            <p className="eyebrow mb-6 flex items-center gap-4"><span className="h-px w-10 bg-gold" aria-hidden="true" />Selected Work</p>
+            <h2 id="work-title" className="display text-[clamp(46px,7vw,104px)]">Selected<br /><em className="text-gold">work.</em></h2>
+          </div>
+          <div className="lg:justify-self-end">
+            <p className="max-w-md text-[15px] leading-relaxed text-ivory/60">
+              Self-initiated concept work that shows our standard. Concept films are AI-assisted and are not commissioned client
+              work — future client commissions will be clearly labelled as such.
+            </p>
+            <Magnetic className="mt-6">
+              <a href={PDF.href} download className="btn btn-ghost border-gold text-gold hover:bg-gold hover:text-ink">
+                <Download size={15} aria-hidden="true" /> Portfolio PDF <span className="text-[9px] opacity-70">{PDF.label}</span>
               </a>
             </Magnetic>
           </div>
-          <p className="mt-8 hidden text-[10px] uppercase tracking-luxe text-ivory/40 lg:block">Scroll to explore →</p>
         </div>
 
-        {PROJECTS.map((p) => <ProjectCard key={p.id} p={p} onPlay={setPlaying} />)}
+        {/* Category filter */}
+        <div className="mt-12 flex flex-wrap gap-2" role="tablist" aria-label="Filter work by category">
+          {FILTERS.map((f) => (
+            <button
+              key={f}
+              type="button"
+              role="tab"
+              aria-selected={filter === f}
+              onClick={() => setFilter(f)}
+              className={`min-h-[44px] border px-5 text-[11px] uppercase tracking-wide2 transition-colors duration-300 ${
+                filter === f ? "border-gold bg-gold text-ink" : "border-line text-ivory/70 hover:border-gold hover:text-gold"
+              }`}
+            >
+              {f}
+            </button>
+          ))}
+        </div>
 
-        {/* Your property — next */}
-        <article className="work-card flex shrink-0 flex-col justify-center border border-line p-8 lg:h-[64vh] lg:w-[34vw] lg:max-w-[560px] lg:p-12">
-          <span className="font-serif text-[64px] font-light italic leading-none text-gold/60 lg:text-[88px]" aria-hidden="true">03</span>
-          <h3 className="mt-6 font-serif text-[clamp(32px,3.4vw,48px)] font-light leading-tight">Your property,<br /><em className="text-gold">its own film.</em></h3>
-          <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-ivory/60">Send us your photos and footage — we'll shape them into a cinematic experience.</p>
-          <Magnetic className="mt-8 self-start">
-            <a href="#contact" onClick={(e) => onAnchorClick(e, "#contact")} className="btn btn-gold">
-              Create Your Property Film <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
+        <motion.div layout className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2">
+          <AnimatePresence mode="popLayout">
+            {items.map((w) => <WorkCard key={w.id} w={w} onPlay={setPlaying} />)}
+            {showAds && <AdsComingSoon key="ads" />}
+          </AnimatePresence>
+        </motion.div>
+
+        <div className="mt-16 flex flex-col items-start justify-between gap-6 border-t border-line pt-10 sm:flex-row sm:items-center">
+          <p className="max-w-lg font-serif text-[clamp(24px,2.4vw,34px)] font-light leading-snug">Your brand or property, <em className="text-gold">next in this portfolio.</em></p>
+          <Magnetic>
+            <a href="#contact" onClick={(e) => onAnchorClick(e, "#contact")} className="btn btn-gold">Start Your Cinematic Project <ArrowUpRight size={15} aria-hidden="true" /></a>
           </Magnetic>
-        </article>
+        </div>
       </div>
       <VideoModal project={playing} onClose={close} />
     </section>

@@ -1,7 +1,8 @@
-# Luxury Stay Studio — Official Website (v2, immersive 3D)
+# Luxury Stay Studio — Official Website (v3, AI Creative & Digital Agency)
 
-**Where luxury becomes cinematic.** · PROPERTY CINEMATICS
-Live site: https://sameersamriya04-art.github.io/luxury-stay-studio/
+**We Create. We Design. We Elevate Brands.** · AI CREATIVE & DIGITAL AGENCY
+Live site: see the repository's Settings → Pages for the current address.
+A backup of the previous property-only site is on the branch `backup/property-cinematics-site-2026-11-29`.
 Contact: lss.propertymedia@gmail.com · WhatsApp +91 63671 42927
 
 Built with React, Vite, Three.js / React Three Fiber, GSAP + ScrollTrigger,
@@ -14,8 +15,9 @@ Lenis smooth scrolling, Framer Motion, Tailwind CSS and Lucide icons.
 | Folder / file | What it is |
 |---|---|
 | `web/` | **The source code** — this is what you edit |
-| `web/src/data/content.js` | **All site settings & text lists**: email, WhatsApp, Instagram, projects, services, process steps, markets |
-| `web/src/components/` | One file per section (Hero, Work, Services, Signature, Process, Reach, FinalCTA, Footer…) |
+| `web/src/data/content.js` | **All site settings & text**: email, WhatsApp, Instagram, the three divisions, portfolio items, case studies, pricing, process, FAQ, form options, markets |
+| `web/privacy.html`, `web/terms.html` | Privacy Policy and Terms of Service (built to `privacy.html` / `terms.html` in the root) |
+| `web/src/components/` | One file per section: Hero, Statement, Services, Work (filterable), Walkthrough, CaseStudies, WhyLSS (about/founder), Process, Pricing, Reach, FAQ, FinalCTA + ContactForm, Footer |
 | `web/src/three/` | The 3D scenes (hero villa scene, globe) |
 | `index.html` + `bundle/` (repo root) | **The built website** that GitHub Pages serves. Generated — don't edit by hand |
 | `assets/images/web/` | Optimised WebP images (960px for phones, 1920px for large screens) |
@@ -39,6 +41,17 @@ GitHub Pages updates the live site automatically within 1–2 minutes.
 
 > Editing the root `index.html` directly won't stick — `npm run build` regenerates it.
 > Edit files in `web/` instead.
+
+### Things only you can fill in (marked on the legal pages)
+
+- Founder name/photo (optional) in `web/src/components/WhyLSS.jsx`.
+- Legal business name and address, deposit percentage, payment methods, retention period,
+  usage-rights wording and governing law in `web/privacy.html` / `web/terms.html`
+  (highlighted "to be confirmed" items). **Have both pages reviewed by a lawyer.**
+- AI advertisement portfolio pieces: add them to `WORK` in `content.js` with
+  `category: "AI Advertisements"` — the "showcase in production" card then disappears for that filter
+  once you also remove `AdsComingSoon` from `Work.jsx`.
+- The logo artwork still reads "PROPERTY CINEMATICS" under the name.
 
 ### Common edits — all in `web/src/data/content.js`
 
@@ -66,6 +79,7 @@ build writes the finished site straight into the root (`index.html`, `bundle/`, 
 
 - *The Art of Escape* and *Villa in Motion* are labelled everywhere as **AI-assisted concept
   projects, not commissioned client work**. Site imagery comes from these concept films.
+- AI advertisements have no portfolio pieces yet: that filter shows an honest "showcase in production" card.
 - LSS is presented as **remote-first**: clients supply photos and footage; LSS edits, grades,
   adds sound and creates disclosed AI-assisted concept work. "Aerial Footage Editing" means
   editing client-supplied drone clips — the site states that LSS does not film on location or fly drones.

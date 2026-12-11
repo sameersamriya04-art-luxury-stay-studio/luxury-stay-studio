@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { resolve } from "node:path";
 
 // The site is built straight into the repository root so GitHub Pages
 // (Deploy from branch → / (root)) serves it without any extra setup.
@@ -18,6 +19,12 @@ export default defineConfig(({ command }) => ({
     target: "es2019",
     chunkSizeWarningLimit: 900,
     rollupOptions: {
+      // The home page plus the two legal pages (privacy.html, terms.html)
+      input: {
+        main: resolve(__dirname, "index.html"),
+        privacy: resolve(__dirname, "privacy.html"),
+        terms: resolve(__dirname, "terms.html"),
+      },
       output: {
         manualChunks: {
           three: ["three", "@react-three/fiber"],

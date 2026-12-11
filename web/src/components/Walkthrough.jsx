@@ -234,7 +234,7 @@ export default function Walkthrough() {
       <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden lg:block">
         {/* Phones: header above the frame */}
         <div className="relative z-10 px-5 pb-4 pt-[88px] lg:hidden">
-          <p className="eyebrow">Step Inside</p>
+          <p className="eyebrow">Featured Project · Property Cinematics</p>
           <h2 id="walk-title" className="mt-2 font-serif text-[30px] font-light leading-tight">A walk through <em className="text-gold">the villa.</em></h2>
           <p className="mt-1 text-[10px] uppercase tracking-wide2 text-ivory/45">AI-assisted concept film · not a real property</p>
         </div>
@@ -299,7 +299,7 @@ export default function Walkthrough() {
 
         {/* Desktop heading + progress rail */}
         <div className="pointer-events-none absolute left-12 top-[100px] z-10 hidden lg:block">
-          <p className="eyebrow">Step Inside</p>
+          <p className="eyebrow">Featured Project · Property Cinematics</p>
           <h2 className="mt-2 font-serif text-[22px] font-light">A walk through <em className="text-gold">the villa</em></h2>
         </div>
         <div className="relative z-10 mt-4 flex items-center justify-between px-5 lg:absolute lg:bottom-10 lg:right-12 lg:mt-0 lg:flex-col lg:items-end lg:gap-4 lg:px-0" aria-hidden="true">

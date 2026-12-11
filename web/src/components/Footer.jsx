@@ -8,8 +8,10 @@ export default function Footer() {
       <div className="container-lux">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
-            <img src="assets/logo/lss-logo.png" alt="Luxury Stay Studio — Property Cinematics" width="658" height="284" loading="lazy" className="w-[220px]" />
-            <p className="mt-6 font-serif text-2xl italic text-ivory/70">We Turn Properties Into Experiences.</p>
+            <img src="assets/logo/lss-logo.png" alt="Luxury Stay Studio — AI Creative & Digital Agency" width="658" height="284" loading="lazy" className="w-[220px]" />
+            <p className="mt-6 text-[11px] uppercase tracking-luxe text-gold">AI Creative &amp; Digital Agency</p>
+            <p className="mt-3 font-serif text-2xl italic text-ivory/70">We Create. We Design. We Elevate Brands.</p>
+            <p className="mt-4 max-w-sm text-[13px] leading-relaxed text-ivory/45">AI advertisements · Website design &amp; development · Property cinematics. Remote-first, working internationally.</p>
           </div>
           <nav className="md:col-span-3" aria-label="Footer navigation">
             <p className="eyebrow mb-5">Explore</p>
@@ -32,8 +34,8 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-16 flex flex-col gap-3 border-t border-line pt-6 text-[12px] text-ivory/40 md:flex-row md:justify-between">
-          <p>© {new Date().getFullYear()} Luxury Stay Studio · Property Cinematics</p>
-          <p>The Art of Escape and Villa in Motion are AI-assisted concept projects, not commissioned client work. Site imagery is from these concept films.</p>
+          <p>© {new Date().getFullYear()} Luxury Stay Studio · AI Creative &amp; Digital Agency · <a href="privacy.html" className="hover:text-gold">Privacy Policy</a> · <a href="terms.html" className="hover:text-gold">Terms of Service</a></p>
+          <p>The Art of Escape and Villa in Motion are AI-assisted concept projects, not commissioned client work. Site imagery comes from these concept films and the studio's own website.</p>
           <a href="#home" onClick={(e) => onAnchorClick(e, "#home")} className="uppercase tracking-wide2 text-gold">Back to top ↑</a>
         </div>
       </div>

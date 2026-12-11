@@ -7,9 +7,12 @@ import ScrollProgress from "./components/ScrollProgress";
 import Hero from "./components/Hero";
 import Walkthrough from "./components/Walkthrough";
 import Statement from "./components/Statement";
+import CaseStudies from "./components/CaseStudies";
+import WhyLSS from "./components/WhyLSS";
+import Pricing from "./components/Pricing";
+import FAQ from "./components/FAQ";
 import Work from "./components/Work";
 import Services from "./components/Services";
-import Signature from "./components/Signature";
 import Process from "./components/Process";
 import Reach from "./components/Reach";
 import FinalCTA from "./components/FinalCTA";
@@ -40,13 +43,16 @@ export default function App() {
       <Header />
       <main id="main">
         <Hero ready={ready} />
-        <Walkthrough />
         <Statement />
-        <Work />
         <Services />
-        <Signature />
+        <Work />
+        <Walkthrough />
+        <CaseStudies />
+        <WhyLSS />
         <Process />
+        <Pricing />
         <Reach />
+        <FAQ />
         <FinalCTA />
       </main>
       <Footer />

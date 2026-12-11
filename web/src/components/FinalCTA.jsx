@@ -45,7 +45,7 @@ export default function FinalCTA() {
         <div className="container-lux relative z-10 text-center">
           <p className="cta-fade eyebrow mb-8">Start a Project</p>
           <h2 id="cta-title" className="display mx-auto max-w-[16ch] text-[clamp(42px,8vw,124px)] uppercase">
-            <span className="cta-line line-mask"><span>Your property</span></span>{" "}
+            <span className="cta-line line-mask"><span>Your brand</span></span>{" "}
             <span className="cta-line line-mask"><span>deserves more</span></span>{" "}
             <span className="cta-line line-mask"><span><em className="normal-case text-gold">than ordinary.</em></span></span>
           </h2>
@@ -63,9 +63,9 @@ export default function FinalCTA() {
       <div id="enquire" className="cta-panel container-lux grid gap-16 py-[14vh] lg:grid-cols-12">
         <div className="lg:col-span-5">
           <p className="eyebrow mb-6 flex items-center gap-4"><span className="h-px w-10 bg-gold" aria-hidden="true" />Contact</p>
-          <h3 className="display text-[clamp(40px,4.6vw,68px)]">Tell us about<br /><em className="text-gold">your property.</em></h3>
+          <h3 className="display text-[clamp(40px,4.6vw,68px)]">Tell us about<br /><em className="text-gold">your project.</em></h3>
           <p className="mt-6 max-w-md text-[16px] leading-relaxed text-ivory/65">
-            Share your villa, hotel or resort and the photos or footage you already have. We reply by email or WhatsApp.
+            Share your goals, your deadline and the assets you already have — photos, footage, brand files or your current website. The founder replies personally by email or WhatsApp.
           </p>
           <ul className="mt-10 space-y-5">
             <li>

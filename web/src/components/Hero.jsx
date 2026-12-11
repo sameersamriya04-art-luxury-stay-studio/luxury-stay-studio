@@ -87,24 +87,25 @@ export default function Hero({ ready }) {
 
       <div ref={content} className="container-lux relative z-10 flex h-full flex-col justify-end pb-[18vh] pt-28 lg:pb-[16vh]">
         <p className="hero-eyebrow eyebrow invisible mb-6 flex items-center gap-4">
-          <span className="h-px w-10 bg-gold" aria-hidden="true" /> <span className="hidden sm:inline">Luxury Stay Studio ·&nbsp;</span>Property Cinematics
+          <span className="h-px w-10 bg-gold" aria-hidden="true" /> <span className="hidden sm:inline">Luxury Stay Studio ·&nbsp;</span>AI Creative &amp; Digital Agency
         </p>
-        <h1 className="display text-[clamp(44px,10.5vw,148px)] text-ivory">
-          <span className="line-mask"><span>Where Luxury</span></span>{" "}
-          <span className="line-mask"><span><em className="font-light text-gold">Becomes Cinematic.</em></span></span>
+        <h1 className="display text-[clamp(42px,8.6vw,128px)] text-ivory">
+          <span className="line-mask"><span>We Create.</span></span>{" "}
+          <span className="line-mask"><span>We Design.</span></span>{" "}
+          <span className="line-mask"><span><em className="font-light text-gold">We Elevate Brands.</em></span></span>
         </h1>
         <p className="hero-fade invisible mt-7 max-w-[34rem] text-[clamp(16px,1.5vw,19px)] leading-relaxed text-ivory/75">
-          We transform extraordinary properties into unforgettable visual experiences.
+          We help ambitious businesses stand out through cinematic AI advertisements, premium website experiences and high-impact property films.
         </p>
         <div className="hero-fade invisible mt-10 flex flex-col gap-4 sm:flex-row">
           <Magnetic>
-            <a href="#work" onClick={(e) => onAnchorClick(e, "#work")} className="btn btn-gold w-full sm:w-auto">
-              <Play size={14} fill="currentColor" aria-hidden="true" /> Explore Our Work
+            <a href="#contact" onClick={(e) => onAnchorClick(e, "#contact")} className="btn btn-gold w-full sm:w-auto">
+              Start a Project
             </a>
           </Magnetic>
           <Magnetic>
-            <a href="#contact" onClick={(e) => onAnchorClick(e, "#contact")} className="btn btn-ghost w-full backdrop-blur-sm sm:w-auto">
-              Start a Project
+            <a href="#work" onClick={(e) => onAnchorClick(e, "#work")} className="btn btn-ghost w-full backdrop-blur-sm sm:w-auto">
+              <Play size={14} fill="currentColor" aria-hidden="true" /> Explore Our Work
             </a>
           </Magnetic>
         </div>
@@ -114,8 +115,8 @@ export default function Hero({ ready }) {
         Still from <em>The Art of Escape</em> · AI-assisted concept
       </p>
       <a
-        href="#walkthrough"
-        onClick={(e) => onAnchorClick(e, "#walkthrough")}
+        href="#statement"
+        onClick={(e) => onAnchorClick(e, "#statement")}
         className="hero-fade invisible absolute bottom-7 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-[10px] uppercase tracking-luxe text-ivory/60"
         aria-label="Scroll to the next section"
       >

@@ -3,8 +3,8 @@ import { gsap } from "../lib/smooth";
 import { prefersReducedMotion } from "../lib/env";
 import Img from "./Img";
 
-const LINE1 = "Not just property videos.";
-const LINE2 = "A visual experience.";
+const LINE1 = "Three disciplines.";
+const LINE2 = "One cinematic standard.";
 
 const words = (text, cls = "") =>
   text.split(" ").map((w, i) => (
@@ -58,8 +58,8 @@ export default function Statement() {
   return (
     <section ref={root} id="statement" className="relative overflow-hidden bg-ink py-[16vh]" aria-labelledby="statement-title">
       <div className="container-lux">
-        <p className="eyebrow mb-10 flex items-center gap-4"><span className="h-px w-10 bg-gold" aria-hidden="true" />The Studio</p>
-        <h2 id="statement-title" className="st-title display max-w-[15ch] text-[clamp(46px,9vw,136px)] uppercase">
+        <p className="eyebrow mb-10 flex items-center gap-4"><span className="h-px w-10 bg-gold" aria-hidden="true" />The Agency</p>
+        <h2 id="statement-title" className="st-title display max-w-[16ch] text-[clamp(44px,8.4vw,128px)] uppercase">
           <span className="block">{words(LINE1)}</span>
           <span className="block italic normal-case text-gold">{words(LINE2)}</span>
         </h2>
@@ -74,13 +74,17 @@ export default function Statement() {
             </figure>
             <div className="st-copy mt-12 max-w-md space-y-5 text-[17px] leading-relaxed text-ivory/70">
               <p>
-                Luxury Stay Studio is a property cinematics studio for villas, boutique hotels, resorts and
-                hospitality brands. We shape light, space and atmosphere into films that guests feel before
-                they ever arrive.
+                Luxury Stay Studio is an independent AI creative and digital agency. From creative concepts to
+                digital experiences, we turn ideas into visuals and experiences that move brands forward.
               </p>
+              <ul className="space-y-2 border-l border-gold/40 pl-5 text-[15px] text-ivory/80">
+                <li><span className="text-gold">01</span>&nbsp; AI Advertisement Production</li>
+                <li><span className="text-gold">02</span>&nbsp; Website Design &amp; Development</li>
+                <li><span className="text-gold">03</span>&nbsp; Property Cinematics</li>
+              </ul>
               <p className="text-ivory/50">
-                Remote-first: you supply your photos and footage — we handle direction, editing, colour, sound and
-                clearly disclosed AI-assisted concept work.
+                Remote-first and international: you share your goals and assets — we handle concept, design,
+                AI-assisted production, editing and delivery.
               </p>
             </div>
           </div>
