@@ -1,7 +1,7 @@
 // ============================================================
 //  SITE SETTINGS — edit these values to update the whole site
 // ============================================================
-export const SITE_URL = "https://sameersamriya04-art.github.io/luxury-stay-studio/";
+export const SITE_URL = "https://sameersamriya04-art-luxury-stay-studio.github.io/luxury-stay-studio/";
 export const EMAIL = "lss.propertymedia@gmail.com";
 
 // WhatsApp: country code + number, digits only.
@@ -23,6 +23,14 @@ export const BRAND = {
   descriptor: "AI Creative & Digital Agency",
   tagline: "We Create. We Design. We Elevate Brands.",
 };
+
+export const FOOTER_NAV = [
+  { href: "#home", label: "Home" },
+  { href: "#services", label: "Services" },
+  { href: "#work", label: "Work" },
+  { href: "#about", label: "About" },
+  { href: "#contact", label: "Contact" },
+];
 
 export const NAV = [
   { href: "#services", label: "Services" },
@@ -86,33 +94,36 @@ export const DIVISIONS = [
     num: "01",
     title: "AI Advertisement Production",
     short: "AI Advertisements",
-    lead: "Cinematic, AI-assisted advertising that makes a brand impossible to scroll past.",
-    items: ["AI-generated commercial concepts", "Product advertisements", "Brand promotional videos", "Social media ad creatives"],
+    lead: "Premium product advertisements and cinematic AI-generated commercial visuals that make a brand impossible to scroll past.",
+    items: ["AI-generated product advertisements", "Cinematic brand commercials", "AI promotional campaigns", "Social media video advertisements", "Creative advertising concepts"],
     from: "$150",
     image: "aoe-firepit",
-    alt: "Warm sunset lounge with a fire pit — AI-assisted imagery from an LSS concept film",
+    alt: "Warm sunset lounge with a fire pit — AI-generated visual from an LSS concept film",
+    caption: "AI-generated visual",
   },
   {
     id: "web",
     num: "02",
     title: "Website Design & Development",
     short: "Website Design",
-    lead: "Premium websites that look expensive, load fast and turn visitors into enquiries.",
-    items: ["Premium business websites", "Modern landing pages", "Interactive 3D websites", "E-commerce websites"],
+    lead: "Modern, interactive and premium website experiences — designed for desktop and mobile, built to turn visitors into enquiries.",
+    items: ["Premium business websites", "Modern landing pages", "Interactive 3D websites", "E-commerce websites", "Website redesign and development"],
     from: "$500",
-    image: "web-division",
-    alt: "Detail of the Luxury Stay Studio website: 3D gold frames over a cliffside villa, designed and built by LSS",
+    image: "web-mockup",
+    alt: "The Luxury Stay Studio website shown on a laptop and a phone — designed and built by LSS",
+    caption: "LSS website on desktop and mobile",
   },
   {
     id: "property",
     num: "03",
     title: "Property Cinematics",
     short: "Property Cinematics",
-    lead: "Films that let guests feel a villa, hotel or resort before they book it.",
-    items: ["Luxury villa films", "Hotel and resort promotional videos", "AI photo-to-video production", "Hospitality promotional campaigns"],
+    lead: "Cinematic films of luxury villas, hotels and resorts — produced remotely from the property photos and footage you provide.",
+    items: ["Luxury villa films", "Boutique hotel promotional videos", "Resort cinematic advertisements", "AI photo-to-video production", "Hospitality promotional campaigns"],
     from: "$300",
     image: "vim-sunset",
     alt: "Tropical villa with an infinity pool at dusk — still from Villa in Motion",
+    caption: "Villa in Motion · AI-assisted concept",
   },
 ];
 
@@ -180,34 +191,35 @@ export const CASES = [
 ];
 
 export const WHY = [
-  { title: "Three disciplines, one standard", text: "Advertising, websites and property films from one studio, so your brand looks consistent everywhere it appears." },
-  { title: "Direct founder communication", text: "You talk directly with the studio's founder — no account managers, no hand-offs, no lost details." },
-  { title: "Remote-first and international", text: "Briefs, reviews and delivery happen by email, WhatsApp and video call, for clients in any time zone." },
-  { title: "AI-assisted, clearly disclosed", text: "AI speeds up concepts and visuals. We never present AI-generated imagery as recorded footage." },
-  { title: "Transparent starting prices", text: "Published starting points and a written quote before any work begins — no surprises." },
-  { title: "Crafted for every screen", text: "Edits, sound, typography and code are finished with care and checked on phones and desktops." },
+  { title: "International remote collaboration", text: "Briefs, reviews and delivery happen by email, WhatsApp and video call — for clients in any time zone, from the UAE to the USA." },
+  { title: "Creative direction", text: "Every project starts with a clear idea: the story, the mood and how your brand should feel." },
+  { title: "AI-assisted workflows", text: "AI speeds up concepts, visuals and animation. We are open about it and never present AI-generated imagery as recorded footage." },
+  { title: "Premium design", text: "Typography, editing, sound and code are finished with care and checked on desktop, tablet and mobile." },
+  { title: "Direct client communication", text: "You talk directly with the studio — no account managers, no hand-offs, no lost details." },
+  { title: "Transparent starting prices", text: "Published starting points and a written quote before any work begins." },
 ];
 
 // Our creative process (includes the property production breakdown)
 export const PROCESS = [
-  { title: "Brief & assets", text: "You share your goals and assets: property or product photographs, brand guidelines, logos, any footage you already have, or your current website." },
-  { title: "Creative direction", text: "We shape the concept, story, mood and structure — the script for an ad, the story of a property film or the layout of a website." },
-  { title: "AI-assisted production", text: "AI-assisted animation and visuals for ads and property films; design and development for websites. AI-generated elements are always disclosed." },
-  { title: "Editing & finishing", text: "Cinematic editing, music, sound design and colour — or, for websites, content, performance and testing on phones and desktops." },
-  { title: "Final delivery", text: "You receive the finished files or the live website, in the formats agreed in your quote." },
+  { title: "Discover", text: "Understand your business, audience and objectives — and review the assets you already have." },
+  { title: "Strategy", text: "Develop the creative direction and project plan: concept, structure, deliverables and timeline." },
+  { title: "Create", text: "Produce your advertisement, website or cinematic content, with AI-assisted elements clearly disclosed." },
+  { title: "Deliver", text: "Review, refine and deliver the final project in the formats agreed in your quote." },
 ];
 
 export const PRICING = [
   {
     id: "ai-ads",
-    name: "AI Advertisements",
+    name: "AI Advertisement Production",
+    sub: "Product or brand advertisement",
     from: "$150",
     note: "Starting price",
     items: ["AI-generated commercial concept", "Product or brand promotional video", "Formats for social media", "Music and sound design"],
   },
   {
     id: "property",
-    name: "Signature Property Film",
+    name: "Property Cinematics",
+    sub: "Signature Property Film",
     from: "$300",
     note: "Starting price",
     featured: true,
@@ -223,6 +235,7 @@ export const PRICING = [
   {
     id: "web",
     name: "Website Design",
+    sub: "Business website or landing page",
     from: "$500",
     note: "Starting price",
     items: ["Premium business website or landing page", "Responsive design for phones and desktops", "Interactive 3D and e-commerce quoted by scope", "Enquiry and contact integration"],
@@ -230,31 +243,24 @@ export const PRICING = [
 ];
 
 export const CUSTOM_PLANS = [
-  { name: "Multi-video Campaigns", text: "Several films or ad variations for a launch, season or portfolio of properties." },
-  { name: "Monthly Hospitality Partnerships", text: "Ongoing content for hotels, resorts and property managers." },
-  { name: "Custom Projects", text: "Anything that combines advertising, web and film — scoped around your goals." },
+  { name: "Multiple Services", text: "Advertising, web and film combined into one project — for a launch, rebrand or season.", service: "Multiple Services" },
+  { name: "Multi-video & Hospitality Campaigns", text: "Several films for a portfolio of properties, or monthly content for hotels, resorts and property managers.", service: "Property Cinematics" },
+  { name: "Something Else", text: "A custom idea that doesn't fit a box — tell us what you have in mind.", service: "Other" },
 ];
 
 export const FAQ = [
-  { q: "What photographs do you need?", a: "For property films: high-resolution photographs of everything you want featured — exterior, key rooms, pool, views and amenities — plus your logo. For ads: product photos and brand assets. After reviewing them we'll tell you if anything is missing." },
-  { q: "Do you work with international clients?", a: "Yes. Production is remote-first, so we work with clients anywhere. Briefs, reviews and delivery happen by email, WhatsApp and video call, and prices are quoted in USD." },
-  { q: "Is the production AI-assisted?", a: "Yes. We use AI-assisted tools to create and animate visuals, combined with human creative direction, editing and sound design. AI-generated imagery is always disclosed and never presented as recorded footage. Our portfolio concept films are labelled as AI-assisted concepts." },
-  { q: "Do you provide on-location filming?", a: "No. On-location filming and drone flights are not part of our current remote-production offer. We work from photographs and footage you supply — including drone footage you already have." },
-  { q: "How long does production take?", a: "It depends on the scope and the assets you supply. We confirm a delivery date in your written quote before work begins, and you can tell us your deadline in the enquiry form." },
-  { q: "How many revisions are included?", a: "The Signature Property Film includes two revision rounds. For other projects, the number of revision rounds is stated in your quote." },
-  { q: "Can you work with multiple properties?", a: "Yes. Multi-video campaigns and monthly hospitality partnerships are quoted individually, based on the number of properties and deliverables." },
-  { q: "How do payments work?", a: "Every project starts with a written quote covering price, deliverables and timeline. Payment terms — including any deposit and the final payment — are set out in that quote and in our Terms of Service." },
-  { q: "Do you also build websites and ads, not only property films?", a: "Yes. LSS has three divisions: AI advertisement production, website design and development, and property cinematics. You can combine them in one project." },
+  { q: "What services does LSS provide?", a: "Three divisions: AI advertisement production (product ads, brand commercials, campaigns and social video ads), website design and development (business websites, landing pages, interactive 3D sites, e-commerce and redesigns), and property cinematics (films for villas, boutique hotels and resorts). You can combine them in one project." },
+  { q: "Do you work with international clients?", a: "Yes. We are remote-first and work with clients internationally — including the UAE, UK, USA, Indonesia, Greece, the Maldives, France, Italy and Spain. Briefs, reviews and delivery happen by email, WhatsApp and video call, and prices are quoted in USD." },
+  { q: "How does AI advertisement production work?", a: "You share your product or brand, your goals and any assets such as product photos and logos. We develop a concept and script, create the visuals with AI-assisted tools, then edit them with music and sound into a finished ad for the formats you need. AI-generated content is always disclosed." },
+  { q: "Can you design custom business websites?", a: "Yes. We design and build custom websites — from focused landing pages to full business websites, interactive 3D experiences and e-commerce — responsive on desktop, tablet and mobile. Hosting and domain costs are not included unless your quote says so." },
+  { q: "Do you offer remote property cinematics?", a: "Yes. Property films are produced remotely from the photographs and footage you provide, using AI-assisted animation, editing, music and sound design. On-location filming and drone capture are not part of our current services, but we can edit drone footage you already have." },
+  { q: "What do clients need to provide?", a: "Your goals and deadline, plus the relevant assets: high-resolution property or product photographs, any existing footage, your logo and brand guidelines, and for websites your content and any reference sites you like. After reviewing them we tell you if anything is missing." },
+  { q: "How long does a project take?", a: "It depends on the scope and how complete the assets are. We confirm a delivery date in your written quote before work begins, and you can tell us your deadline in the enquiry form." },
+  { q: "How many revisions are included?", a: "The Signature Property Film includes two revision rounds. For other projects the number of revision rounds is stated in your quote." },
+  { q: "How can clients start a project?", a: "Send an enquiry with the form below, by email or on WhatsApp. We reply with questions or a written quote covering scope, price, timeline and payment terms, and work starts once the quote is accepted and the deposit is paid." },
 ];
 
-export const SERVICE_OPTIONS = [
-  "AI Advertisement Production",
-  "Website Design & Development",
-  "Property Cinematics",
-  "Multi-video Campaign",
-  "Monthly Hospitality Partnership",
-  "Other / Not sure yet",
-];
+export const SERVICE_OPTIONS = ["AI Advertisements", "Website Design", "Property Cinematics", "Multiple Services", "Other"];
 export const BUDGETS = ["Under $300", "$300–$750", "$750–$1,500", "$1,500–$3,000", "$3,000–$5,000", "$5,000+", "Not sure yet"];
 export const DURATIONS = ["15 seconds", "30 seconds", "60 seconds", "90 seconds", "Longer / not sure"];
 

@@ -10,7 +10,7 @@ import VideoModal from "./VideoModal";
 import { onAnchorClick } from "./Header";
 import { requestQuote } from "./Services";
 
-const FILTERS = ["All", ...DIVISIONS.map((d) => d.short)];
+const FILTERS = ["All Work", ...DIVISIONS.map((d) => d.short)];
 
 // Silent looping preview that plays inside the card while it's on screen
 // (skipped only for "reduce motion" or data-saver visitors).
@@ -115,10 +115,16 @@ function AdsComingSoon() {
 
 export default function Work() {
   const root = useRef(null);
-  const [filter, setFilter] = useState("All");
+  const [filter, setFilter] = useState("All Work");
+  // "Explore Service" buttons in the Services section choose a category here
+  useEffect(() => {
+    const onFilter = (e) => e.detail && FILTERS.includes(e.detail.category) && setFilter(e.detail.category);
+    window.addEventListener("lss:filter", onFilter);
+    return () => window.removeEventListener("lss:filter", onFilter);
+  }, []);
   const [playing, setPlaying] = useState(null);
   const close = useCallback(() => setPlaying(null), []);
-  const items = WORK.filter((w) => filter === "All" || w.category === filter);
+  const items = WORK.filter((w) => filter === "All Work" || w.category === filter);
   const showAds = filter === "AI Advertisements";
 
   useEffect(() => {

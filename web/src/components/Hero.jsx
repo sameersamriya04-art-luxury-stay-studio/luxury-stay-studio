@@ -95,7 +95,7 @@ export default function Hero({ ready }) {
           <span className="line-mask"><span><em className="font-light text-gold">We Elevate Brands.</em></span></span>
         </h1>
         <p className="hero-fade invisible mt-7 max-w-[34rem] text-[clamp(16px,1.5vw,19px)] leading-relaxed text-ivory/75">
-          We help ambitious businesses stand out through cinematic AI advertisements, premium website experiences and high-impact property films.
+          From cinematic AI advertisements to premium digital experiences and luxury property films, we help brands transform ideas into powerful visual experiences.
         </p>
         <div className="hero-fade invisible mt-10 flex flex-col gap-4 sm:flex-row">
           <Magnetic>

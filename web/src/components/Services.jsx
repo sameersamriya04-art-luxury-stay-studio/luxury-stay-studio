@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { gsap } from "../lib/smooth";
 import { isFinePointer, prefersReducedMotion } from "../lib/env";
 import { DIVISIONS, SERVICE_OPTIONS } from "../data/content";
@@ -10,6 +10,12 @@ import { onAnchorClick } from "./Header";
 export const requestQuote = (e, service) => {
   window.dispatchEvent(new CustomEvent("lss:prefill", { detail: { service } }));
   onAnchorClick(e, "#contact");
+};
+
+// Scroll to the portfolio with a category filter applied
+export const exploreWork = (e, category) => {
+  window.dispatchEvent(new CustomEvent("lss:filter", { detail: { category } }));
+  onAnchorClick(e, "#work");
 };
 
 function DivisionCard({ d, i }) {
@@ -35,31 +41,37 @@ function DivisionCard({ d, i }) {
     <article
       ref={ref}
       id={`division-${d.id}`}
-      className="svc-card group relative flex min-h-[560px] flex-col justify-end overflow-hidden border border-line bg-ink p-7 lg:min-h-[640px] lg:p-10"
+      className="svc-card group relative flex flex-col overflow-hidden border border-line bg-ink"
       style={{ transformStyle: "preserve-3d" }}
     >
-      {/* Image: always visible on touch screens, brightens on hover on desktop */}
-      <div className="absolute inset-0 opacity-100 transition-opacity duration-700 ease-luxe [@media(hover:hover)]:opacity-40 [@media(hover:hover)]:group-hover:opacity-100" aria-hidden="true">
-        <Img name={d.image} sizes="(min-width: 1024px) 33vw, 100vw" className="h-full w-full scale-105 object-cover transition-transform duration-[1800ms] ease-luxe group-hover:scale-100" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/85 to-ink/30" />
+      {/* Media on top — never behind the text */}
+      <div className="relative aspect-[4/3] overflow-hidden bg-charcoal">
+        <Img name={d.image} alt={d.alt} sizes="(min-width: 1024px) 33vw, 100vw" className="h-full w-full object-cover transition-transform duration-[1800ms] ease-luxe group-hover:scale-105" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent" aria-hidden="true" />
+        <span className="absolute bottom-3 left-6 font-serif text-[56px] font-light italic leading-none text-gold lg:left-9" aria-hidden="true">{d.num}</span>
+        {d.caption && <span className="absolute right-3 top-3 bg-ink/75 px-2.5 py-1 text-[9px] uppercase tracking-wide2 text-ivory/70">{d.caption}</span>}
       </div>
-      <span className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-gold transition-transform duration-700 ease-luxe group-hover:scale-x-100" aria-hidden="true" />
-      <span className="absolute left-7 top-7 font-serif text-[64px] font-light italic leading-none text-gold lg:left-10 lg:top-10" aria-hidden="true">{d.num}</span>
+      <span className="absolute inset-x-0 top-0 z-10 h-px origin-left scale-x-0 bg-gold transition-transform duration-700 ease-luxe group-hover:scale-x-100" aria-hidden="true" />
 
-      <div className="relative" style={{ transform: "translateZ(40px)" }}>
+      <div className="flex flex-1 flex-col p-6 pt-5 lg:p-9 lg:pt-6" style={{ transform: "translateZ(30px)" }}>
         <p className="eyebrow mb-3">Division {d.num}</p>
-        <h3 className="font-serif text-[clamp(30px,2.6vw,40px)] font-light leading-[1.05]">{d.title}</h3>
-        <p className="mt-4 text-[15px] leading-relaxed text-ivory/80">{d.lead}</p>
-        <ul className="mt-5 space-y-2 text-[14px] text-ivory/80">
+        <h3 className="font-serif text-[clamp(28px,2.4vw,38px)] font-light leading-[1.05]">{d.title}</h3>
+        <p className="mt-4 text-[15px] leading-relaxed text-ivory/75">{d.lead}</p>
+        <ul className="mb-8 mt-5 space-y-2 text-[14px] text-ivory/80">
           {d.items.map((it) => (
             <li key={it} className="flex items-start gap-2"><Check size={15} className="mt-[3px] shrink-0 text-gold" aria-hidden="true" />{it}</li>
           ))}
         </ul>
-        <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-ivory/15 pt-5">
-          <p className="text-[11px] uppercase tracking-wide2 text-ivory/60">From <span className="ml-1 font-serif text-2xl normal-case tracking-normal text-gold">{d.from}</span></p>
-          <a href="#contact" onClick={(e) => requestQuote(e, SERVICE_OPTIONS[i])} className="inline-flex min-h-[44px] items-center gap-2 text-[11px] font-medium uppercase tracking-wide2 text-gold">
-            Request a Project Quote <ArrowUpRight size={14} aria-hidden="true" />
-          </a>
+        <div className="mt-8 border-t border-ivory/15 pt-5 lg:mt-auto">
+          <p className="text-[11px] uppercase tracking-wide2 text-ivory/60">Starting from <span className="ml-1 font-serif text-2xl normal-case tracking-normal text-gold">{d.from}</span></p>
+          <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <a href="#work" onClick={(e) => exploreWork(e, d.short)} className="btn btn-gold min-h-[46px] px-6">
+              Explore Service <ArrowRight size={14} aria-hidden="true" />
+            </a>
+            <a href="#contact" onClick={(e) => requestQuote(e, SERVICE_OPTIONS[i])} className="inline-flex min-h-[44px] items-center gap-2 text-[11px] font-medium uppercase tracking-wide2 text-gold">
+              Request a Quote <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
     </article>
@@ -89,11 +101,11 @@ export default function Services() {
         <div className="svc-head mb-16 grid gap-8 lg:grid-cols-2 lg:items-end">
           <div>
             <p className="eyebrow mb-6 flex items-center gap-4"><span className="h-px w-10 bg-gold" aria-hidden="true" />Our Services</p>
-            <h2 id="services-title" className="display text-[clamp(46px,7vw,104px)]">Three divisions.<br /><em className="text-gold">One studio.</em></h2>
+            <h2 id="services-title" className="display text-[clamp(46px,7vw,104px)]">Three divisions.<br /><em className="text-gold">One standard.</em></h2>
           </div>
           <p className="max-w-md text-[16px] leading-relaxed text-ivory/65 lg:justify-self-end">
-            Advertising, websites and property films — crafted with the same cinematic standard, remotely, for
-            ambitious brands worldwide.
+            AI advertisements, premium websites and luxury property cinematics — crafted with the same cinematic
+            standard, remotely, for ambitious brands worldwide.
           </p>
         </div>
         <div className="svc-grid grid gap-px lg:grid-cols-3" style={{ perspective: "1400px" }}>
@@ -102,7 +114,8 @@ export default function Services() {
         <p className="mt-10 max-w-3xl border-l-2 border-gold bg-charcoal px-6 py-5 text-[14px] leading-relaxed text-ivory/60">
           <span className="mb-1 block text-[11px] uppercase tracking-luxe text-gold">Remote-first production</span>
           We work from the photographs, footage, brand assets and briefs you supply, and create clearly disclosed
-          AI-assisted visuals. On-location filming and drone flights are not part of our current services.
+          AI-assisted visuals. Property cinematics are produced remotely from client-provided property photos and footage —
+          on-location filming and drone capture are not part of our current services.
         </p>
       </div>
     </section>

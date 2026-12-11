@@ -41,7 +41,7 @@ export default function Process() {
           <h2 id="process-title" className="display text-[clamp(46px,7vw,104px)]">From brief<br /><em className="text-gold">to brand impact.</em></h2>
         </div>
 
-        <ol className="pr-line-wrap relative grid gap-14 pl-10 lg:grid-cols-5 lg:gap-8 lg:pl-0 lg:pt-14">
+        <ol className="pr-line-wrap relative grid gap-14 pl-10 lg:grid-cols-4 lg:gap-10 lg:pl-0 lg:pt-14">
           {/* track + animated gold line */}
           <span className="absolute bottom-0 left-[7px] top-0 w-px bg-ivory/15 lg:inset-x-0 lg:bottom-auto lg:left-0 lg:top-[7px] lg:h-px lg:w-auto" aria-hidden="true" />
           <span className="pr-line absolute bottom-0 left-[7px] top-0 w-px origin-top bg-gold lg:inset-x-0 lg:bottom-auto lg:left-0 lg:top-[7px] lg:h-px lg:w-auto lg:origin-left" aria-hidden="true" />
@@ -49,7 +49,7 @@ export default function Process() {
             <li key={p.title} className="pr-step relative">
               <span className="pr-dot absolute -left-10 top-1 h-[15px] w-[15px] rounded-full border border-gold bg-gold lg:-top-14 lg:left-0" aria-hidden="true" />
               <p className="eyebrow mb-3">Step 0{i + 1}</p>
-              <h3 className="overflow-hidden font-serif text-[clamp(32px,2.8vw,44px)] font-light leading-none">
+              <h3 className="overflow-hidden font-serif text-[clamp(36px,3.4vw,52px)] font-light leading-none">
                 <span className="pr-word inline-block">{p.title}</span>
               </h3>
               <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-ivory/65">{p.text}</p>

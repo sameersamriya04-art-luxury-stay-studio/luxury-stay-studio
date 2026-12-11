@@ -3,8 +3,8 @@ import { Copy, Mail, MessageCircle } from "lucide-react";
 import { BUDGETS, DURATIONS, EMAIL, SERVICE_OPTIONS, whatsappLink } from "../data/content";
 
 // Services that need property / film details
-const NEEDS_FILM = (s) => /Property|Campaign|Partnership|Advertisement/.test(s);
-const NEEDS_PROPERTIES = (s) => /Property|Campaign|Partnership/.test(s);
+const NEEDS_FILM = (s) => /Property|Advertisement|Multiple/.test(s);
+const NEEDS_PROPERTIES = (s) => /Property|Multiple/.test(s);
 
 const EMPTY = {
   name: "", email: "", company: "", country: "",
@@ -44,8 +44,8 @@ export default function ContactForm() {
       line("Company", v.company) +
       line("Country", v.country) +
       line("Service required", v.service) +
-      line("Project budget", v.budget) +
-      line("Desired delivery date", v.deadline);
+      line("Estimated budget", v.budget) +
+      line("Project deadline", v.deadline);
     if (showFilm) body += line("Desired video duration", v.duration);
     if (showProps) body += line("Number of properties", v.properties);
     body += line("Reference website / portfolio", v.reference);
@@ -136,14 +136,14 @@ export default function ContactForm() {
         </select>
       </div>
       <div className="lux-field">
-        <label htmlFor="cf-budget">Project budget (USD)</label>
+        <label htmlFor="cf-budget">Estimated budget (USD)</label>
         <select id="cf-budget" name="budget" value={values.budget} onChange={set("budget")}>
           <option value="">Select a range</option>
           {BUDGETS.map((t) => <option key={t}>{t}</option>)}
         </select>
       </div>
       <div className="lux-field">
-        <label htmlFor="cf-deadline">Desired delivery date</label>
+        <label htmlFor="cf-deadline">Project deadline</label>
         <input id="cf-deadline" name="deadline" type="date" min={today} value={values.deadline} onChange={set("deadline")} />
       </div>
       {showFilm && (

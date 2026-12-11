@@ -1,5 +1,5 @@
 import { Instagram, Mail, MessageCircle } from "lucide-react";
-import { EMAIL, INSTAGRAM_HANDLE, NAV, PDF, WHATSAPP_DISPLAY, whatsappLink } from "../data/content";
+import { EMAIL, FOOTER_NAV, INSTAGRAM_HANDLE, PDF, SITE_URL, WHATSAPP_DISPLAY, whatsappLink } from "../data/content";
 import { onAnchorClick } from "./Header";
 
 export default function Footer() {
@@ -8,15 +8,18 @@ export default function Footer() {
       <div className="container-lux">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
-            <img src="assets/logo/lss-logo.png" alt="Luxury Stay Studio — AI Creative & Digital Agency" width="658" height="284" loading="lazy" className="w-[220px]" />
+            <div className="flex items-center gap-4">
+              <img src="assets/logo/lss-monogram-320.png" alt="Luxury Stay Studio monogram" width="320" height="320" loading="lazy" className="h-[60px] w-[60px] shrink-0 sm:h-[72px] sm:w-[72px]" />
+              <p className="font-serif text-[18px] tracking-[0.14em] text-ivory sm:text-[22px] sm:tracking-[0.22em]">LUXURY STAY STUDIO</p>
+            </div>
             <p className="mt-6 text-[11px] uppercase tracking-luxe text-gold">AI Creative &amp; Digital Agency</p>
-            <p className="mt-3 font-serif text-2xl italic text-ivory/70">We Create. We Design. We Elevate Brands.</p>
+            <p className="mt-3 font-serif text-2xl uppercase tracking-[0.08em] text-ivory/80">We Create. We Design. <em className="normal-case tracking-normal text-gold">We Elevate Brands.</em></p>
             <p className="mt-4 max-w-sm text-[13px] leading-relaxed text-ivory/45">AI advertisements · Website design &amp; development · Property cinematics. Remote-first, working internationally.</p>
           </div>
           <nav className="md:col-span-3" aria-label="Footer navigation">
             <p className="eyebrow mb-5">Explore</p>
             <ul className="space-y-2 text-[15px]">
-              {NAV.map((n) => (
+              {FOOTER_NAV.map((n) => (
                 <li key={n.href}><a href={n.href} onClick={(e) => onAnchorClick(e, n.href)} className="text-ivory/60 transition-colors hover:text-gold">{n.label}</a></li>
               ))}
             </ul>
@@ -29,6 +32,7 @@ export default function Footer() {
               {INSTAGRAM_HANDLE && (
                 <li><a href={`https://instagram.com/${INSTAGRAM_HANDLE}`} target="_blank" rel="noopener" className="flex items-center gap-3 hover:text-gold"><Instagram size={16} className="text-gold" aria-hidden="true" />@{INSTAGRAM_HANDLE}</a></li>
               )}
+              <li><a href={SITE_URL} className="hover:text-gold">Website: Luxury Stay Studio</a></li>
               <li><a href={PDF.href} download className="text-gold underline-offset-4 hover:underline">Download Portfolio PDF</a></li>
             </ul>
           </div>

@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
-import { ArrowDown, Download, Mail, MessageCircle } from "lucide-react";
+import { ArrowDown, Download, Globe, Mail, MessageCircle } from "lucide-react";
 import { gsap } from "../lib/smooth";
 import { prefersReducedMotion } from "../lib/env";
-import { EMAIL, PDF, WHATSAPP_DISPLAY, whatsappLink } from "../data/content";
+import { EMAIL, PDF, SITE_URL, WHATSAPP_DISPLAY, whatsappLink } from "../data/content";
 import Img from "./Img";
 import Magnetic from "./Magnetic";
 import ContactForm from "./ContactForm";
@@ -78,6 +78,12 @@ export default function FinalCTA() {
               <a href={whatsappLink()} target="_blank" rel="noopener" className="group flex items-center gap-4">
                 <span className="grid h-12 w-12 place-items-center border border-line text-gold transition-colors group-hover:border-gold"><MessageCircle size={18} aria-hidden="true" /></span>
                 <span><span className="block text-[11px] uppercase tracking-wide2 text-ivory/50">WhatsApp</span><span className="font-serif text-xl sm:text-2xl">{WHATSAPP_DISPLAY}</span></span>
+              </a>
+            </li>
+            <li>
+              <a href={SITE_URL} className="group flex items-center gap-4">
+                <span className="grid h-12 w-12 place-items-center border border-line text-gold transition-colors group-hover:border-gold"><Globe size={18} aria-hidden="true" /></span>
+                <span><span className="block text-[11px] uppercase tracking-wide2 text-ivory/50">Website</span><span className="font-serif text-xl sm:text-2xl">Luxury Stay Studio</span></span>
               </a>
             </li>
             <li>

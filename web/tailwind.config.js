@@ -5,7 +5,7 @@ export default {
     extend: {
       colors: {
         ink: "#111111",
-        charcoal: "#181715",
+        charcoal: "#1C1C1C",
         coal: "#1f1d1a",
         line: "#2c2925",
         gold: { DEFAULT: "#C6A46A", light: "#DCC394", deep: "#9A7B44" },

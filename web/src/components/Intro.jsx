@@ -28,17 +28,25 @@ export default function Intro({ onDone }) {
           aria-hidden="true"
         >
           <motion.img
-            src="assets/logo/lss-logo.png"
+            src="assets/logo/lss-monogram.png"
             alt=""
-            width="658"
-            height="284"
-            className="w-[min(300px,64vw)]"
+            width="640"
+            height="640"
+            className="w-[min(180px,44vw)]"
             initial={{ opacity: 0, clipPath: "inset(0 50% 0 50%)", filter: "blur(6px)" }}
             animate={{ opacity: 1, clipPath: "inset(0 0% 0 0%)", filter: "blur(0px)" }}
             transition={{ duration: reduced ? 0.01 : 1.2, ease: [0.22, 1, 0.36, 1] }}
           />
+          <motion.p
+            className="mt-6 font-serif text-[clamp(18px,2.4vw,24px)] tracking-[0.3em] text-ivory"
+            initial={{ opacity: 0, letterSpacing: "0.6em" }}
+            animate={{ opacity: 1, letterSpacing: "0.3em" }}
+            transition={{ duration: reduced ? 0.01 : 1.4, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
+          >
+            LUXURY STAY STUDIO
+          </motion.p>
           <motion.span
-            className="mt-8 block h-px w-[160px] origin-left bg-gold"
+            className="mt-6 block h-px w-[160px] origin-left bg-gold"
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ duration: reduced ? 0.01 : 1.6, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}

@@ -27,10 +27,17 @@ export default function WhyLSS() {
   return (
     <section ref={root} id="about" className="bg-charcoal py-[16vh]" aria-labelledby="why-title">
       <div className="container-lux">
-        <p className="eyebrow mb-6 flex items-center gap-4"><span className="h-px w-10 bg-gold" aria-hidden="true" />Why Choose LSS</p>
-        <h2 id="why-title" className="display max-w-[14ch] text-[clamp(44px,6.5vw,96px)]">A studio, <em className="text-gold">not a factory.</em></h2>
+        <p className="eyebrow mb-6 flex items-center gap-4"><span className="h-px w-10 bg-gold" aria-hidden="true" />About LSS</p>
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+          <h2 id="why-title" className="display text-[clamp(42px,6vw,92px)] uppercase lg:col-span-7">Creative thinking. <em className="normal-case text-gold">Intelligent execution.</em></h2>
+          <div className="space-y-4 text-[16px] leading-relaxed text-ivory/70 lg:col-span-5">
+            <p>Luxury Stay Studio is an independent AI-powered creative and digital agency focused on helping businesses communicate, present and grow through premium digital experiences.</p>
+            <p>We combine creative direction, AI-assisted production and modern web technologies to create compelling visual content and digital platforms for brands worldwide.</p>
+          </div>
+        </div>
+        <p className="mt-20 text-[11px] uppercase tracking-luxe text-gold">Why choose LSS</p>
 
-        <ul className="why-grid mt-16 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="why-grid mt-6 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {WHY.map((w, i) => (
             <li key={w.title} className="why-item bg-charcoal p-8 lg:p-10">
               <span className="font-serif text-xl italic text-gold">0{i + 1}</span>
@@ -48,17 +55,17 @@ export default function WhyLSS() {
           </figure>
           <div className="lg:col-span-6 lg:col-start-7">
             <p className="eyebrow">About the Studio</p>
-            <h3 className="mt-4 font-serif text-[clamp(32px,3.4vw,52px)] font-light leading-tight">Independent. Remote-first. <em className="text-gold">Founder-led.</em></h3>
+            <h3 className="mt-4 font-serif text-[clamp(32px,3.4vw,52px)] font-light leading-tight">Independent. Remote-first. <em className="text-gold">Direct.</em></h3>
             <div className="mt-6 space-y-4 text-[16px] leading-relaxed text-ivory/70">
-              <p>Luxury Stay Studio is an independent creative studio working with brands, businesses and hospitality owners internationally.</p>
+              <p>We work with brands, businesses and hospitality owners internationally — fully remotely, by email, WhatsApp and video call.</p>
               <p>We combine AI-assisted production with human creative direction, editing, sound design and web craft — and we are open about which parts of a piece are AI-generated.</p>
-              <p>When you work with LSS, you communicate directly with the studio's founder from first message to final delivery.</p>
+              <p>When you work with LSS, you communicate directly with the studio from first message to final delivery.</p>
             </div>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Magnetic>
-                <a href="#contact" onClick={(e) => onAnchorClick(e, "#contact")} className="btn btn-gold w-full sm:w-auto">Discuss a Property Campaign <ArrowUpRight size={15} aria-hidden="true" /></a>
+                <a href="#contact" onClick={(e) => onAnchorClick(e, "#contact")} className="btn btn-gold w-full sm:w-auto">Start a Project <ArrowUpRight size={15} aria-hidden="true" /></a>
               </Magnetic>
-              <a href={whatsappLink()} target="_blank" rel="noopener" className="btn btn-ghost w-full sm:w-auto"><MessageCircle size={15} aria-hidden="true" /> WhatsApp the Founder</a>
+              <a href={whatsappLink()} target="_blank" rel="noopener" className="btn btn-ghost w-full sm:w-auto"><MessageCircle size={15} aria-hidden="true" /> WhatsApp the Studio</a>
             </div>
             <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-ivory/55">
               <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 hover:text-gold"><Mail size={14} className="text-gold" aria-hidden="true" />{EMAIL}</a>

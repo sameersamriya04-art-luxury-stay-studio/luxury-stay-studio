@@ -23,7 +23,7 @@ Lenis smooth scrolling, Framer Motion, Tailwind CSS and Lucide icons.
 | `assets/images/web/` | Optimised WebP images (960px for phones, 1920px for large screens) |
 | `assets/video/` | The two concept films |
 | `assets/docs/Luxury_Stay_Studio_Portfolio.pdf` | The downloadable portfolio |
-| `assets/logo/` | Logo and favicon |
+| `assets/logo/` | Monogram logo, favicons (32/180/192/512 px) |
 
 ## Making changes (on a computer)
 
@@ -51,7 +51,10 @@ GitHub Pages updates the live site automatically within 1–2 minutes.
 - AI advertisement portfolio pieces: add them to `WORK` in `content.js` with
   `category: "AI Advertisements"` — the "showcase in production" card then disappears for that filter
   once you also remove `AdsComingSoon` from `Work.jsx`.
-- The logo artwork still reads "PROPERTY CINEMATICS" under the name.
+- Logo: the new gold monogram is used for the favicon, header, footer, loading screen and sharing image
+  (`assets/logo/lss-monogram.png` = same artwork with the black background removed; the original file is
+  `assets/logo/lss-monogram-original.png`). No full wordmark file was supplied, so the name is set in the
+  site's serif type beside the monogram. The old wordmark `lss-logo.png` is kept but no longer used.
 
 ### Common edits — all in `web/src/data/content.js`
 

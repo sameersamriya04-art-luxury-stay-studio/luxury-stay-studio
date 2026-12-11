@@ -54,7 +54,11 @@ export default function Header() {
     >
       <nav className="container-lux flex h-[68px] items-center justify-between lg:h-[76px]" aria-label="Main navigation">
         <a href="#home" onClick={(e) => onAnchorClick(e, "#home", () => setOpen(false))} className="relative z-[2] flex items-center" aria-label="Luxury Stay Studio — back to top">
-          <img src="assets/logo/lss-logo.png" alt="Luxury Stay Studio" width="658" height="284" className="h-[46px] w-auto lg:h-[56px]" />
+          <img src="assets/logo/lss-monogram-320.png" alt="" width="320" height="320" className="h-[44px] w-[44px] lg:h-[52px] lg:w-[52px]" />
+          <span className="ml-3 flex flex-col leading-none">
+            <span className="font-serif text-[15px] tracking-[0.2em] text-ivory lg:text-[17px]">LUXURY STAY STUDIO</span>
+            <span className="mt-1.5 hidden text-[8px] uppercase tracking-[0.34em] text-gold sm:block">AI Creative &amp; Digital Agency</span>
+          </span>
         </a>
 
         <ul className="hidden items-center gap-9 lg:flex">
