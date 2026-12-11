@@ -22,7 +22,7 @@ Lenis smooth scrolling, Framer Motion, Tailwind CSS and Lucide icons.
 | `index.html` + `bundle/` (repo root) | **The built website** that GitHub Pages serves. Generated — don't edit by hand |
 | `assets/images/web/` | Optimised WebP images (960px for phones, 1920px for large screens) |
 | `assets/video/` | The two concept films |
-| `assets/docs/Luxury_Stay_Studio_Portfolio.pdf` | The downloadable portfolio |
+| `assets/docs/Luxury_Stay_Studio_Portfolio.pdf` | The downloadable agency portfolio (LSS International Agency Portfolio, 7 pages) — replace this file, keeping the name, to update it |
 | `assets/logo/` | Monogram logo, favicons (32/180/192/512 px) |
 
 ## Making changes (on a computer)

@@ -15,7 +15,7 @@ export const whatsappLink = (text = WHATSAPP_MESSAGE) =>
 // Leave empty ("") and the Instagram link stays hidden.
 export const INSTAGRAM_HANDLE = "";
 
-export const PDF = { href: "assets/docs/Luxury_Stay_Studio_Portfolio.pdf", label: "6 pages · 2.5 MB" };
+export const PDF = { href: "assets/docs/Luxury_Stay_Studio_Portfolio.pdf", label: "7 pages · 3.4 MB" };
 
 export const BRAND = {
   name: "Luxury Stay Studio",
