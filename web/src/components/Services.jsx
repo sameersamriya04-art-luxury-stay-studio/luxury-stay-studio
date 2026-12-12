@@ -5,11 +5,18 @@ import { isFinePointer, prefersReducedMotion } from "../lib/env";
 import { DIVISIONS, SERVICE_OPTIONS } from "../data/content";
 import Img from "./Img";
 import { onAnchorClick } from "./Header";
+import { setQuote } from "../lib/quote";
 
 // Scroll to the enquiry form and pre-select a service there
 export const requestQuote = (e, service) => {
-  window.dispatchEvent(new CustomEvent("lss:prefill", { detail: { service } }));
-  onAnchorClick(e, "#contact");
+  setQuote((s) => ({ interest: service, ...(s.mode === "bundle" ? { mode: "custom", bundle: null } : {}) }));
+  onAnchorClick(e, "#enquire");
+};
+
+// Open the Packages section on a given category tab
+export const viewPackages = (e, tab) => {
+  window.dispatchEvent(new CustomEvent("lss:packages-tab", { detail: { tab } }));
+  onAnchorClick(e, "#packages");
 };
 
 // Scroll to the portfolio with a category filter applied
@@ -45,7 +52,7 @@ function DivisionCard({ d, i }) {
       style={{ transformStyle: "preserve-3d" }}
     >
       {/* Media on top — never behind the text */}
-      <div className="relative aspect-[4/3] overflow-hidden bg-charcoal">
+      <div className="relative aspect-video overflow-hidden bg-charcoal">
         <Img name={d.image} alt={d.alt} sizes="(min-width: 1024px) 33vw, 100vw" className="h-full w-full object-cover transition-transform duration-[1800ms] ease-luxe group-hover:scale-105" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent" aria-hidden="true" />
         <span className="absolute bottom-3 left-6 font-serif text-[56px] font-light italic leading-none text-gold lg:left-9" aria-hidden="true">{d.num}</span>
@@ -68,8 +75,8 @@ function DivisionCard({ d, i }) {
             <a href="#work" onClick={(e) => exploreWork(e, d.short)} className="btn btn-gold min-h-[46px] px-6">
               Explore Service <ArrowRight size={14} aria-hidden="true" />
             </a>
-            <a href="#contact" onClick={(e) => requestQuote(e, SERVICE_OPTIONS[i])} className="inline-flex min-h-[44px] items-center gap-2 text-[11px] font-medium uppercase tracking-wide2 text-gold">
-              Request a Quote <ArrowUpRight size={14} aria-hidden="true" />
+            <a href="#packages" onClick={(e) => viewPackages(e, ["ads", "web", "property"][i])} className="inline-flex min-h-[44px] items-center gap-2 text-[11px] font-medium uppercase tracking-wide2 text-gold">
+              View Packages <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           </div>
         </div>

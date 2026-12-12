@@ -31,6 +31,7 @@ export function scrollToTarget(target, { immediate = false } = {}) {
   const offset = isHome ? 0 : headerOffset();
   if (lenis) {
     if (lenis.isStopped) lenis.start(); // e.g. the mobile menu was open a moment ago
+    lenis.resize(); // content may have grown (tabs, tables, details) since Lenis last measured the page
     lenis.scrollTo(el, { offset, immediate, duration: 1.6, force: true });
   } else {
     const y = el.getBoundingClientRect().top + window.scrollY + offset;

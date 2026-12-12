@@ -73,11 +73,11 @@ function WorkCard({ w, onPlay }) {
       className="group flex flex-col"
     >
       {isFilm ? (
-        <button type="button" onClick={() => onPlay(p)} data-cursor="Play" className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden bg-charcoal" aria-label={`Play ${w.title} — ${p.runtime} film`}>
+        <button type="button" onClick={() => onPlay(p)} data-cursor="Play" className="relative block aspect-video w-full shrink-0 overflow-hidden bg-charcoal" aria-label={`Play ${w.title} — ${p.runtime} film`}>
           {media}
         </button>
       ) : (
-        <a href={w.href} onClick={(e) => onAnchorClick(e, w.href)} data-cursor="View" className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden bg-charcoal" aria-label={`${w.title} — back to the top of this site`}>
+        <a href={w.href} onClick={(e) => onAnchorClick(e, w.href)} data-cursor="View" className="relative block aspect-video w-full shrink-0 overflow-hidden bg-charcoal" aria-label={`${w.title} — back to the top of this site`}>
           {media}
         </a>
       )}
@@ -98,7 +98,7 @@ function AdsComingSoon() {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.6 }}
-      className="flex aspect-[16/10] flex-col justify-center border border-dashed border-gold/40 bg-ink p-8"
+      className="flex aspect-video flex-col justify-center border border-dashed border-gold/40 bg-ink p-8"
     >
       <Sparkles className="text-gold" size={22} aria-hidden="true" />
       <h3 className="mt-4 font-serif text-[clamp(24px,2.2vw,32px)] font-light leading-tight">AI advertisement showcase in production</h3>

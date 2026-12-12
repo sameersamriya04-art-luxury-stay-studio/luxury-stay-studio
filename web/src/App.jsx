@@ -9,7 +9,8 @@ import Walkthrough from "./components/Walkthrough";
 import Statement from "./components/Statement";
 import CaseStudies from "./components/CaseStudies";
 import WhyLSS from "./components/WhyLSS";
-import Pricing from "./components/Pricing";
+import Packages from "./components/Packages";
+import Builder from "./components/Builder";
 import FAQ from "./components/FAQ";
 import Work from "./components/Work";
 import Services from "./components/Services";
@@ -50,7 +51,8 @@ export default function App() {
         <CaseStudies />
         <WhyLSS />
         <Process />
-        <Pricing />
+        <Packages />
+        <Builder />
         <Reach />
         <FAQ />
         <FinalCTA />

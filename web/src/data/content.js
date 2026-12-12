@@ -1,3 +1,5 @@
+import { fromPrice, usd } from "./pricing";
+
 // ============================================================
 //  SITE SETTINGS — edit these values to update the whole site
 // ============================================================
@@ -28,17 +30,17 @@ export const FOOTER_NAV = [
   { href: "#home", label: "Home" },
   { href: "#services", label: "Services" },
   { href: "#work", label: "Work" },
+  { href: "#packages", label: "Packages" },
   { href: "#about", label: "About" },
   { href: "#contact", label: "Contact" },
 ];
 
 export const NAV = [
+  { href: "#home", label: "Home" },
   { href: "#services", label: "Services" },
   { href: "#work", label: "Work" },
+  { href: "#packages", label: "Packages" },
   { href: "#about", label: "About" },
-  { href: "#process", label: "Process" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#faq", label: "FAQ" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -96,7 +98,7 @@ export const DIVISIONS = [
     short: "AI Advertisements",
     lead: "Premium product advertisements and cinematic AI-generated commercial visuals that make a brand impossible to scroll past.",
     items: ["AI-generated product advertisements", "Cinematic brand commercials", "AI promotional campaigns", "Social media video advertisements", "Creative advertising concepts"],
-    from: "$150",
+    from: usd(fromPrice("ads")), // from the central pricing file
     image: "aoe-firepit",
     alt: "Warm sunset lounge with a fire pit — AI-generated visual from an LSS concept film",
     caption: "AI-generated visual",
@@ -108,7 +110,7 @@ export const DIVISIONS = [
     short: "Website Design",
     lead: "Modern, interactive and premium website experiences — designed for desktop and mobile, built to turn visitors into enquiries.",
     items: ["Premium business websites", "Modern landing pages", "Interactive 3D websites", "E-commerce websites", "Website redesign and development"],
-    from: "$500",
+    from: usd(fromPrice("web")),
     image: "web-mockup",
     alt: "The Luxury Stay Studio website shown on a laptop and a phone — designed and built by LSS",
     caption: "LSS website on desktop and mobile",
@@ -120,7 +122,7 @@ export const DIVISIONS = [
     short: "Property Cinematics",
     lead: "Cinematic films of luxury villas, hotels and resorts — produced remotely from the property photos and footage you provide.",
     items: ["Luxury villa films", "Boutique hotel promotional videos", "Resort cinematic advertisements", "AI photo-to-video production", "Hospitality promotional campaigns"],
-    from: "$300",
+    from: usd(fromPrice("property")),
     image: "vim-sunset",
     alt: "Tropical villa with an infinity pool at dusk — still from Villa in Motion",
     caption: "Villa in Motion · AI-assisted concept",
@@ -207,47 +209,6 @@ export const PROCESS = [
   { title: "Deliver", text: "Review, refine and deliver the final project in the formats agreed in your quote." },
 ];
 
-export const PRICING = [
-  {
-    id: "ai-ads",
-    name: "AI Advertisement Production",
-    sub: "Product or brand advertisement",
-    from: "$150",
-    note: "Starting price",
-    items: ["AI-generated commercial concept", "Product or brand promotional video", "Formats for social media", "Music and sound design"],
-  },
-  {
-    id: "property",
-    name: "Property Cinematics",
-    sub: "Signature Property Film",
-    from: "$300",
-    note: "Starting price",
-    featured: true,
-    items: [
-      "One cinematic 60-second property film",
-      "AI-assisted animation using supplied property photographs",
-      "Cinematic editing, music and sound design",
-      "Logo integration",
-      "Two revision rounds",
-      "One primary video format",
-    ],
-  },
-  {
-    id: "web",
-    name: "Website Design",
-    sub: "Business website or landing page",
-    from: "$500",
-    note: "Starting price",
-    items: ["Premium business website or landing page", "Responsive design for phones and desktops", "Interactive 3D and e-commerce quoted by scope", "Enquiry and contact integration"],
-  },
-];
-
-export const CUSTOM_PLANS = [
-  { name: "Multiple Services", text: "Advertising, web and film combined into one project — for a launch, rebrand or season.", service: "Multiple Services" },
-  { name: "Multi-video & Hospitality Campaigns", text: "Several films for a portfolio of properties, or monthly content for hotels, resorts and property managers.", service: "Property Cinematics" },
-  { name: "Something Else", text: "A custom idea that doesn't fit a box — tell us what you have in mind.", service: "Other" },
-];
-
 export const FAQ = [
   { q: "What services does LSS provide?", a: "Three divisions: AI advertisement production (product ads, brand commercials, campaigns and social video ads), website design and development (business websites, landing pages, interactive 3D sites, e-commerce and redesigns), and property cinematics (films for villas, boutique hotels and resorts). You can combine them in one project." },
   { q: "Do you work with international clients?", a: "Yes. We are remote-first and work with clients internationally — including the UAE, UK, USA, Indonesia, Greece, the Maldives, France, Italy and Spain. Briefs, reviews and delivery happen by email, WhatsApp and video call, and prices are quoted in USD." },
@@ -255,8 +216,10 @@ export const FAQ = [
   { q: "Can you design custom business websites?", a: "Yes. We design and build custom websites — from focused landing pages to full business websites, interactive 3D experiences and e-commerce — responsive on desktop, tablet and mobile. Hosting and domain costs are not included unless your quote says so." },
   { q: "Do you offer remote property cinematics?", a: "Yes. Property films are produced remotely from the photographs and footage you provide, using AI-assisted animation, editing, music and sound design. On-location filming and drone capture are not part of our current services, but we can edit drone footage you already have." },
   { q: "What do clients need to provide?", a: "Your goals and deadline, plus the relevant assets: high-resolution property or product photographs, any existing footage, your logo and brand guidelines, and for websites your content and any reference sites you like. After reviewing them we tell you if anything is missing." },
-  { q: "How long does a project take?", a: "It depends on the scope and how complete the assets are. We confirm a delivery date in your written quote before work begins, and you can tell us your deadline in the enquiry form." },
-  { q: "How many revisions are included?", a: "The Signature Property Film includes two revision rounds. For other projects the number of revision rounds is stated in your quote." },
+  { q: "How long does a project take?", a: "It depends on the package, the scope and how complete your assets are. The timeline is confirmed after you supply your assets, approvals and the deposit. Rush delivery is available from $75." },
+  { q: "How many revisions are included?", a: "Each package lists its revision rounds — for example two for the Launch website and the Signature property film, and one for the Essential AI ad. A revision is a change within the approved concept, not a completely new concept. Extra rounds can be added in the custom builder." },
+  { q: "How do payments work?", a: "All prices are in USD. A 50% deposit is due before work begins, and the remaining balance is due before final, unwatermarked delivery. Optional monthly services such as website maintenance are paid monthly in advance. Taxes and payment-processing charges, if any, are shown separately." },
+  { q: "Are hosting, domains and maintenance included?", a: "Hosting, domain names, paid plugins, apps and other third-party subscriptions are not included in website packages. Each website package has an optional monthly care plan — Launch Care $25, Growth Care $50 or Premium Care $100 per month — which you can add or decline." },
   { q: "How can clients start a project?", a: "Send an enquiry with the form below, by email or on WhatsApp. We reply with questions or a written quote covering scope, price, timeline and payment terms, and work starts once the quote is accepted and the deposit is paid." },
 ];
 

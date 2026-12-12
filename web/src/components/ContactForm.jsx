@@ -1,20 +1,17 @@
-import { useEffect, useRef, useState } from "react";
-import { Copy, Mail, MessageCircle } from "lucide-react";
-import { BUDGETS, DURATIONS, EMAIL, SERVICE_OPTIONS, whatsappLink } from "../data/content";
+import { useRef, useState } from "react";
+import { Copy, Mail, MessageCircle, SlidersHorizontal } from "lucide-react";
+import { BUDGETS, EMAIL, whatsappLink } from "../data/content";
+import { summarise, useQuote } from "../lib/quote";
+import { onAnchorClick } from "./Header";
 
-// Services that need property / film details
-const NEEDS_FILM = (s) => /Property|Advertisement|Multiple/.test(s);
-const NEEDS_PROPERTIES = (s) => /Property|Multiple/.test(s);
-
-const EMPTY = {
-  name: "", email: "", company: "", country: "",
-  service: SERVICE_OPTIONS[0], budget: "", deadline: "",
-  duration: "", properties: "", message: "", reference: "",
-};
+const EMPTY = { name: "", email: "", company: "", country: "", website: "", industry: "", budget: "", deadline: "", message: "", reference: "" };
 
 // Free, serverless enquiry form: prepares an email draft (or a WhatsApp message)
 // in the visitor's own app. Nothing is sent until they press Send there.
+// The selected packages come from the shared quote (package cards / builder).
 export default function ContactForm() {
+  const quote = useQuote();
+  const sum = summarise(quote);
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ kind: "info", text: "This prepares a pre-filled email to " + EMAIL + " in your email app. Your enquiry is only sent when you press Send there." });
@@ -22,34 +19,31 @@ export default function ContactForm() {
   const [copied, setCopied] = useState(false);
   const formRef = useRef(null);
 
-  // "Request a quote" buttons elsewhere on the page pre-select a service
-  useEffect(() => {
-    const onPrefill = (e) => e.detail && e.detail.service && setValues((v) => ({ ...v, service: e.detail.service }));
-    window.addEventListener("lss:prefill", onPrefill);
-    return () => window.removeEventListener("lss:prefill", onPrefill);
-  }, []);
-
   const set = (k) => (e) => setValues((v) => ({ ...v, [k]: e.target.value }));
-  const showFilm = NEEDS_FILM(values.service);
-  const showProps = NEEDS_PROPERTIES(values.service);
   const today = new Date().toISOString().slice(0, 10);
 
   const build = () => {
     const v = Object.fromEntries(Object.entries(values).map(([k, x]) => [k, String(x).trim()]));
     const line = (label, val) => label + ": " + (val || "Not specified") + "\n";
-    const subject = "Project enquiry — " + v.service + (v.company ? " — " + v.company : "");
-    let body =
+    const subject = "Project enquiry — " + (sum.empty ? (sum.services || "General enquiry") : sum.kind === "bundle" ? sum.packages.split(" (")[0] : sum.services) + (v.company ? " — " + v.company : "");
+    const body =
       line("Full name", v.name) +
       line("Business email", v.email) +
       line("Company", v.company) +
       line("Country", v.country) +
-      line("Service required", v.service) +
-      line("Estimated budget", v.budget) +
-      line("Project deadline", v.deadline);
-    if (showFilm) body += line("Desired video duration", v.duration);
-    if (showProps) body += line("Number of properties", v.properties);
-    body += line("Reference website / portfolio", v.reference);
-    body += "\nProject description:\n" + v.message + "\n";
+      line("Website", v.website) +
+      line("Industry", v.industry) +
+      "\n" +
+      line("Selected services", sum.services) +
+      line("Selected packages", sum.packages) +
+      line("Selected add-ons", sum.addons) +
+      line("Website maintenance", sum.maintenance) +
+      line("Estimated package total", sum.total ? sum.total + " (estimate, not a final quote)" : "") +
+      "\n" +
+      line("Budget range", v.budget) +
+      line("Project deadline", v.deadline) +
+      line("Reference links", v.reference) +
+      "\nProject description and custom requirements:\n" + v.message + "\n";
     return { subject, body, mailto: "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body) };
   };
 
@@ -58,10 +52,10 @@ export default function ContactForm() {
     if (!values.name.trim()) e.name = true;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) e.email = true;
     if (!values.message.trim()) e.message = true;
-    if (values.reference.trim() && !/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}/i.test(values.reference.trim())) e.reference = true;
+    if (values.website.trim() && !/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}/i.test(values.website.trim())) e.website = true;
     setErrors(e);
     if (Object.keys(e).length) {
-      const names = [e.name && "your full name", e.email && "a valid business email", e.message && "a project description", e.reference && "a valid reference link (or leave it empty)"].filter(Boolean);
+      const names = [e.name && "your full name", e.email && "a valid business email", e.message && "a project description", e.website && "a valid website address (or leave it empty)"].filter(Boolean);
       setStatus({ kind: "error", text: "Please add " + names.join(", ") + "." });
       const first = formRef.current.querySelector(`[name="${Object.keys(e)[0]}"]`);
       first && first.focus();
@@ -110,6 +104,12 @@ export default function ContactForm() {
 
   const field = (k) => `lux-field ${errors[k] ? "has-error" : ""}`;
   const color = { info: "text-ivory/50", error: "text-[#e3a090]", success: "text-gold" }[status.kind];
+  const ro = (id, label, value, placeholder) => (
+    <div className="lux-field">
+      <label htmlFor={id}>{label}</label>
+      <input id={id} name={id} type="text" readOnly value={value} placeholder={placeholder} className="!text-[15px] !text-ivory/85" />
+    </div>
+  );
 
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="grid gap-7 sm:grid-cols-2" aria-label="Project enquiry">
@@ -123,20 +123,44 @@ export default function ContactForm() {
       </div>
       <div className="lux-field">
         <label htmlFor="cf-company">Company name</label>
-        <input id="cf-company" name="company" type="text" autoComplete="organization" enterKeyHint="next" value={values.company} onChange={set("company")} />
+        <input id="cf-company" name="company" type="text" autoComplete="organization" value={values.company} onChange={set("company")} />
       </div>
       <div className="lux-field">
         <label htmlFor="cf-country">Country</label>
-        <input id="cf-country" name="country" type="text" autoComplete="country-name" enterKeyHint="next" value={values.country} onChange={set("country")} />
+        <input id="cf-country" name="country" type="text" autoComplete="country-name" value={values.country} onChange={set("country")} />
+      </div>
+      <div className={field("website")}>
+        <label htmlFor="cf-website">Website</label>
+        <input id="cf-website" name="website" type="url" inputMode="url" placeholder="https://" value={values.website} onChange={set("website")} />
       </div>
       <div className="lux-field">
-        <label htmlFor="cf-service">Service required</label>
-        <select id="cf-service" name="service" value={values.service} onChange={set("service")}>
-          {SERVICE_OPTIONS.map((t) => <option key={t}>{t}</option>)}
-        </select>
+        <label htmlFor="cf-industry">Industry</label>
+        <input id="cf-industry" name="industry" type="text" placeholder="e.g. hospitality, fashion, real estate" value={values.industry} onChange={set("industry")} />
       </div>
+
+      {/* Selection from the package cards / custom builder */}
+      <div className="border border-line bg-charcoal p-5 sm:col-span-2" id="cf-selection">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-[11px] uppercase tracking-wide2 text-gold">Your selection</p>
+          <a href="#builder" onClick={(e) => onAnchorClick(e, "#builder")} className="inline-flex min-h-[40px] items-center gap-2 text-[11px] uppercase tracking-wide2 text-ivory/70 hover:text-gold">
+            <SlidersHorizontal size={13} aria-hidden="true" /> {sum.empty ? "Build a package" : "Change selection"}
+          </a>
+        </div>
+        {sum.empty && !sum.services ? (
+          <p className="mt-3 text-[14px] text-ivory/55">No package selected yet. Choose a package or build a custom one above — or just describe your project below.</p>
+        ) : (
+          <div className="mt-4 grid gap-6 sm:grid-cols-2">
+            {ro("cf-services", "Selected services", sum.services)}
+            {ro("cf-packages", "Selected package names", sum.packages, "—")}
+            {ro("cf-addons", "Selected add-ons", sum.addons, "—")}
+            {ro("cf-maintenance", "Website maintenance", sum.maintenance, "—")}
+            <div className="sm:col-span-2">{ro("cf-total", "Estimated package total (not a final quote)", sum.total, "—")}</div>
+          </div>
+        )}
+      </div>
+
       <div className="lux-field">
-        <label htmlFor="cf-budget">Estimated budget (USD)</label>
+        <label htmlFor="cf-budget">Budget range (USD)</label>
         <select id="cf-budget" name="budget" value={values.budget} onChange={set("budget")}>
           <option value="">Select a range</option>
           {BUDGETS.map((t) => <option key={t}>{t}</option>)}
@@ -146,28 +170,13 @@ export default function ContactForm() {
         <label htmlFor="cf-deadline">Project deadline</label>
         <input id="cf-deadline" name="deadline" type="date" min={today} value={values.deadline} onChange={set("deadline")} />
       </div>
-      {showFilm && (
-        <div className="lux-field">
-          <label htmlFor="cf-duration">Desired video duration</label>
-          <select id="cf-duration" name="duration" value={values.duration} onChange={set("duration")}>
-            <option value="">Select a duration</option>
-            {DURATIONS.map((t) => <option key={t}>{t}</option>)}
-          </select>
-        </div>
-      )}
-      {showProps && (
-        <div className="lux-field">
-          <label htmlFor="cf-properties">Number of properties</label>
-          <input id="cf-properties" name="properties" type="number" inputMode="numeric" min="1" step="1" value={values.properties} onChange={set("properties")} />
-        </div>
-      )}
-      <div className={`${field("reference")} ${(7 + Number(showFilm) + Number(showProps)) % 2 === 0 ? "sm:col-span-2" : ""}`}>
-        <label htmlFor="cf-reference">Reference website or portfolio link (optional)</label>
-        <input id="cf-reference" name="reference" type="url" inputMode="url" placeholder="https://" value={values.reference} onChange={set("reference")} />
-      </div>
       <div className={`${field("message")} sm:col-span-2`}>
-        <label htmlFor="cf-message">Project description *</label>
-        <textarea id="cf-message" name="message" rows={4} placeholder="Your goals, the assets you have (photos, footage, brand files) and where the work will be used." value={values.message} onChange={set("message")} required />
+        <label htmlFor="cf-message">Project description and custom requirements *</label>
+        <textarea id="cf-message" name="message" rows={4} placeholder="Your goals, the assets you have (photos, footage, brand files) and anything custom you need." value={values.message} onChange={set("message")} required />
+      </div>
+      <div className="lux-field sm:col-span-2">
+        <label htmlFor="cf-reference">Reference links</label>
+        <input id="cf-reference" name="reference" type="text" placeholder="Sites, ads or films you like (optional)" value={values.reference} onChange={set("reference")} />
       </div>
       <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row">
         <button type="submit" className="btn btn-gold w-full sm:w-auto"><Mail size={15} aria-hidden="true" /> Prepare Enquiry Email</button>
@@ -182,14 +191,14 @@ export default function ContactForm() {
         )}
       </p>
       <p className="-mt-4 text-[12px] text-ivory/40 sm:col-span-2">
-        By sending an enquiry you agree to our <a href="privacy.html" className="text-gold/80 underline underline-offset-4">Privacy Policy</a>. * Required.
+        By sending an enquiry you agree to our <a href="privacy.html" className="text-gold/80 underline underline-offset-4">Privacy Policy</a>. Estimates are not invoices. * Required.
       </p>
       {fallback && (
         <div className="border border-gold/40 bg-charcoal p-5 text-[14px] text-ivory/70 sm:col-span-2">
           <p className="eyebrow mb-2">Email app didn't open?</p>
           <p>Copy your enquiry and email it to <a className="text-gold" href={"mailto:" + EMAIL}>{EMAIL}</a> from any account.</p>
           <label htmlFor="cf-prepared" className="mt-4 block text-[11px] uppercase tracking-wide2 text-ivory/50">Your prepared enquiry</label>
-          <textarea id="cf-prepared" readOnly rows={10} className="mt-2 w-full border border-line bg-ink p-3 text-[14px] leading-relaxed text-ivory" value={"To: " + EMAIL + "\nSubject: " + fallback.subject + "\n\n" + fallback.body} />
+          <textarea id="cf-prepared" readOnly rows={12} className="mt-2 w-full border border-line bg-ink p-3 text-[14px] leading-relaxed text-ivory" value={"To: " + EMAIL + "\nSubject: " + fallback.subject + "\n\n" + fallback.body} />
           <div className="mt-4 flex flex-wrap gap-3">
             <button type="button" onClick={copy} className="btn btn-gold min-h-[44px] px-5"><Copy size={14} aria-hidden="true" /> {copied ? "Copied ✓" : "Copy enquiry"}</button>
             <a href={fallback.mailto} className="btn btn-ghost min-h-[44px] px-5">Try email app again</a>

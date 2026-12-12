@@ -70,7 +70,7 @@ export default function Statement() {
           </figure>
           <div className="md:col-span-6 md:col-start-7">
             <figure className="st-img relative overflow-hidden">
-              <Img name="vim-reflection" sizes="(min-width: 768px) 50vw, 100vw" alt="Reflecting pool between two tropical pavilions at sunset" className="aspect-[16/10] w-full scale-110 object-cover" />
+              <Img name="vim-reflection" sizes="(min-width: 768px) 50vw, 100vw" alt="Reflecting pool between two tropical pavilions at sunset" className="aspect-video w-full scale-110 object-cover" />
             </figure>
             <div className="st-copy mt-12 max-w-md space-y-5 text-[17px] leading-relaxed text-ivory/70">
               <p>

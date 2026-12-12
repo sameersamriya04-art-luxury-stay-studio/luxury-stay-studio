@@ -33,7 +33,7 @@ export default function CaseStudies() {
           {CASES.map((c, i) => (
             <article key={c.title} className={`cs-item grid items-center gap-10 lg:grid-cols-12 ${i % 2 ? "lg:[&>figure]:order-2" : ""}`}>
               <figure className="cs-img overflow-hidden lg:col-span-7">
-                <Img name={c.image} alt={c.alt} sizes="(min-width: 1024px) 58vw, 100vw" className="aspect-[16/10] w-full object-cover" />
+                <Img name={c.image} alt={c.alt} sizes="(min-width: 1024px) 58vw, 100vw" className="aspect-video w-full object-cover" />
               </figure>
               <div className="cs-text lg:col-span-5">
                 <p className="eyebrow">{c.division}</p>

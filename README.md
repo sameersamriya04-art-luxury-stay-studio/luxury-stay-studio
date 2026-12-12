@@ -15,13 +15,16 @@ Lenis smooth scrolling, Framer Motion, Tailwind CSS and Lucide icons.
 | Folder / file | What it is |
 |---|---|
 | `web/` | **The source code** — this is what you edit |
+| `web/src/data/pricing.js` | **All packages & prices** — website, AI ad and property packages, monthly maintenance plans, combined bundles, builder add-ons, exclusions and pricing terms. Package cards, comparison tables, the custom builder and the enquiry form all read from this one file |
 | `web/src/data/content.js` | **All site settings & text**: email, WhatsApp, Instagram, the three divisions, portfolio items, case studies, pricing, process, FAQ, form options, markets |
 | `web/privacy.html`, `web/terms.html` | Privacy Policy and Terms of Service (built to `privacy.html` / `terms.html` in the root) |
-| `web/src/components/` | One file per section: Hero, Statement, Services, Work (filterable), Walkthrough, CaseStudies, WhyLSS (about/founder), Process, Pricing, Reach, FAQ, FinalCTA + ContactForm, Footer |
+| `web/src/components/` | One file per section: Hero, Statement, Services, Work (filterable), Walkthrough (scene viewer), CaseStudies, WhyLSS (about), Process, Packages, Builder (custom package builder), Reach, FAQ, FinalCTA + ContactForm, Footer |
+| `web/src/lib/quote.js` | The shared package selection used by package cards, the builder and the enquiry form |
 | `web/src/three/` | The 3D scenes (hero villa scene, globe) |
 | `index.html` + `bundle/` (repo root) | **The built website** that GitHub Pages serves. Generated — don't edit by hand |
 | `assets/images/web/` | Optimised WebP images (960px for phones, 1920px for large screens) |
-| `assets/video/` | The two concept films |
+| `assets/video/` | The two concept films (originals, 1920×1080) and two short preview loops |
+| `assets/images/web/scene-*.webp` | High-quality stills for the Villa in Motion scene viewer |
 | `assets/docs/Luxury_Stay_Studio_Portfolio.pdf` | The downloadable agency portfolio (LSS International Agency Portfolio, 7 pages) — replace this file, keeping the name, to update it |
 | `assets/logo/` | Monogram logo, favicons (32/180/192/512 px) |
 
@@ -55,6 +58,14 @@ GitHub Pages updates the live site automatically within 1–2 minutes.
   (`assets/logo/lss-monogram.png` = same artwork with the black background removed; the original file is
   `assets/logo/lss-monogram-original.png`). No full wordmark file was supplied, so the name is set in the
   site's serif type beside the monogram. The old wordmark `lss-logo.png` is kept but no longer used.
+
+### Changing prices
+Edit `web/src/data/pricing.js` only. Every price on the site updates from it.
+Note: the downloadable PDF portfolio is a separate file and must be updated by hand if prices change.
+
+### 360° property tours
+The Villa in Motion viewer is ready for genuine 360° panoramas (equirectangular, 2:1) via the
+`panorama` field of each scene in `Walkthrough.jsx`, but none exist yet, so no 360° mode is shown.
 
 ### Common edits — all in `web/src/data/content.js`
 
