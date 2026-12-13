@@ -3,6 +3,8 @@ export default {
   content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
+      // Full-screen layouts: large screens, and phones held sideways
+      screens: { wide: { raw: "(min-width: 1024px), (orientation: landscape) and (max-height: 600px)" } },
       colors: {
         ink: "#111111",
         charcoal: "#1C1C1C",
